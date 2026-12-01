@@ -4,6 +4,24 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
 
 ## [Unreleased]
 
+Internationalisation guidelines for the eSoul template addon `i18n` ([ADR-0007](https://github.com/eSoul-cz/esoul-infrastructure/blob/master/docs/adr/0007-i18n-addon.md)): the new layer `package/i18n` holds the rules of the text catalog, and a flag in the Wayfinder CI note is renamed.
+
+Skills affected: `esoul-project-lifecycle` (`references/stacks/laravel*.md` lists the package layers a Laravel project selects: add `package/i18n` where the `i18n` addon is applied), and the `i18n` group of `layers.json` in [eSoul-cz/skills](https://github.com/eSoul-cz/skills), which is detected by `package/i18n`; no other skill restates a changed rule.
+
+### Added
+
+- `package/i18n`, the layer of the text catalog, with the four topics of ADR-0007:
+  - `architecture.md` › Internationalisation: the source and default language as the project's choice (recorded in `CONTEXT.md` and `lang/locales.json`, no rule assumes a language), what is catalog copy and what is not (database content stays in JSON columns, Filament's own interface stays on its files), keys (camelCase, group = the feature or page branch), one locale authority (Laravel's, set by the middleware; the frontend follows it), the three locale representations (`ll_CC`, BCP 47, URL segment), URLs per locale with the default locale unprefixed and `hreflang` alternates, framework and validation messages from the gettext domain `laravel` and the application's from the catalog, `Intl` for dates and numbers, and the translation driver (`native` default, `php` for threaded runtimes or a host without `ext-gettext`).
+  - `frontend.md`: a section in Project structure and locality for `<js-root>/i18n/`, and the section Internationalisation: copy only through the facade (never `vue3-gettext` directly, never hard-coded text), literal keys or finite key maps, HTML only through `langHtmlText` and `v-html`, locale switching through the backend, generated files never edited or committed.
+  - `testing.md` › Internationalisation: a feature's test renders at least one key in a non-source locale, against a fixture catalog and under the production driver; the behaviours that break quietly are pinned once; user-facing error text is still not asserted. Catalog completeness: the compile is the gate, not a test.
+  - `tools.md` › Internationalisation: committed files and build output, `texts:cache:compile`, `translations:compile`, `translations:laravel:extract` and `texts:locale:add`, both compiles in CI and in the image, adding a locale, the PO round trip with Poedit or Weblate and what a Laravel upgrade changes.
+  - The layer is not detected from Composer: the addon adds it, and `init` keeps it in an existing config.
+
+### Changed
+
+- The catalog lists `package/i18n` after the other package layers (it adds to the `package/inertia-vue` sections), so an interactive `init` writes it after `package/inertia-vue` and `package/laravel-inertia`.
+- `package/laravel-inertia/tools.md` › Read-only verification: the CI note about generated Wayfinder modules names `PHP_ARTIFACTS_PREGENERATED=true` instead of `WAYFINDER_TYPES_PREGENERATED=true`. The flag now says that the PHP stage already generated every file a Vite plugin would call PHP for (Wayfinder, the text catalog). A project's pipeline sets the new name together with the template and the shared Jenkins libraries ([eSoul-cz/jenkins-libraries](https://github.com/eSoul-cz/jenkins-libraries) set both during the transition).
+
 ## [0.8.0] - 2026-11-28
 
 Two engine layers, `package/mariadb` and `package/postgres`, hold what depends on the production database engine of a Laravel project, and `init` detects them from `DB_CONNECTION`. OTLP over HTTP/protobuf becomes the default transport, an instance that holds only invented data MAY seed demo accounts, a rollback is safe only while the previous release can read what the current one wrote, only a date-time the user enters is converted to an instant (a calendar date stays a `DATE`), a React module a lazy resolver loads default-exports its component, and the Laravel tools text is corrected. Layers changed: `general` (`deployment.md`, `security-and-data.md`), `framework/laravel` (architecture, deployment, requests-and-validation, testing, tools), `package/laravel-inertia-react`; new `package/mariadb` and `package/postgres`. **A minor release** (new layers; `init` detects them): templates and projects raise the constraint to `^0.8` (`composer require --dev esoul-cz/guidelines:^0.8 -W`); a Laravel project adds `package/mariadb` or `package/postgres` to `esoul-guidelines.json` or reruns `init`.
