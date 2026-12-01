@@ -4,6 +4,8 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-01
+
 Internationalisation guidelines for the eSoul template addon `i18n` ([ADR-0007](https://github.com/eSoul-cz/esoul-infrastructure/blob/master/docs/adr/0007-i18n-addon.md)): the new layer `package/i18n` holds the rules of the text catalog, and a flag in the Wayfinder CI note is renamed.
 
 Skills affected: `esoul-project-lifecycle` (`references/stacks/laravel*.md` lists the package layers a Laravel project selects: add `package/i18n` where the `i18n` addon is applied), and the `i18n` group of `layers.json` in [eSoul-cz/skills](https://github.com/eSoul-cz/skills), which is detected by `package/i18n`; no other skill restates a changed rule.
@@ -348,7 +350,8 @@ The V1 review of every guideline layer: new layers and guidelines, tightened and
 
 - First release: the layered guidelines for general, Laravel, LSR and Astro projects with the `esoul-guidelines` installer (`init`, `sync`, `check`) and drift detection.
 
-[Unreleased]: https://github.com/eSoul-cz/guidelines/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/eSoul-cz/guidelines/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/eSoul-cz/guidelines/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/eSoul-cz/guidelines/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/eSoul-cz/guidelines/compare/v0.6.2...v0.7.0
 [0.6.2]: https://github.com/eSoul-cz/guidelines/compare/v0.6.1...v0.6.2
