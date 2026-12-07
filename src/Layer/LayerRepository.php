@@ -119,7 +119,7 @@ final class LayerRepository
                 throw new GuidelinesException(sprintf('Cannot read %s/%s.md.', $layer, $name));
             }
             [$frontmatter, $body] = Frontmatter::parse($raw, $layer . '/' . $name . '.md');
-            $files[] = new SourceFile($layer, $name, $layer . '/' . $name . '.md', $frontmatter, $body, hash('sha256', $raw));
+            $files[] = new SourceFile($layer, $name, $layer . '/' . $name . '.md', $frontmatter, $body, hash('sha256', $raw), substr_count($raw, "\n") - substr_count($body, "\n"));
         }
 
         return $files;
