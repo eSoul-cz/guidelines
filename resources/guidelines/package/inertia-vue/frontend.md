@@ -98,6 +98,8 @@ components/ProductSummary                          several branches
 - Entered values SHOULD be preserved after a validation error unless the product flow requires a reset.
 - Client validation MAY improve usability but MUST NOT replace server-side validation or authorization.
 - Domain value normalization happens on the server. The browser performs only UI-specific conversion, such as turning an input string into its typed form value.
+- **An edit submits only the fields the user changed**, never the whole loaded record, so it cannot overwrite a field another request changed in the meantime. The server merges the sent fields onto the row it reads under the lock.
+- **A request's outcome comes only from that request's own callbacks** (`onSuccess`, `onError`, `onFinish` of the submit), never from the form's shared error state (`errors`, `hasErrors`), which another request or an earlier attempt may have set or cleared.
 
 ## Performance
 

@@ -36,6 +36,7 @@ The package imposes no folder layout. When the project uses CQRS it SHOULD keep 
 - `getHandler()` returns a non-empty handler class name or DI service name. A class name is resolved by DI type (the first matching service wins, so do not register two handlers of one type); a service name is resolved by name.
 - The generic `CommandInterface<T>` PHPDoc declares the result type; it is not enforced at runtime, so the handler returns what the PHPDoc promises.
 - The handler class MUST contain the logic for executing the command and MUST guard the concrete command type at the start of `handle()` (an `instanceof` check or an assertion), so a mismatch never becomes partial work.
+- A handler that changes shared rows follows [Queries that stay correct on real data](architecture.md#queries-that-stay-correct-on-real-data): it checks again under the lock what was checked before it, and locks rows of more than one kind in the module's one documented order.
 - `handle()` MUST NOT be declared `void`. Return a meaningful value (a DTO from `src/CQRS/CommandResponses`), or `null`/`bool` when there is none.
 - Handlers receive their dependencies through the constructor. A handler MAY call other commands; injecting `Lsr\CQRS\CommandBus` through the constructor is recommended over resolving it from the application container:
 
