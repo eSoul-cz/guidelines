@@ -19,8 +19,9 @@ final class StylingLayersTest extends TestCase
         file_put_contents($this->project . '/composer.json', '{"require":{"laravel/framework":"^13.0"}}');
     }
 
-    public function test_the_kit_dependency_selects_the_design_system_layer(): void {
-        file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/vue3":"^3.0","@esoul-cz/ui":"~0.1"}}');
+    public function test_the_foundation_file_of_the_addon_selects_the_design_system_layer(): void {
+        file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/vue3":"^3.0","reka-ui":"^2.0"}}');
+        $this->foundation('resources/css');
 
         $this->run_('init');
 
@@ -36,13 +37,41 @@ final class StylingLayersTest extends TestCase
         self::assertSame(['general', 'framework/laravel', 'package/inertia-vue', 'package/tailwind-shadcn'], $this->layersOfConfig());
     }
 
-    public function test_a_shadcn_configuration_file_left_over_beside_the_kit_does_not_select_the_tailwind_layer(): void {
-        file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/vue3":"^3.0","@esoul-cz/ui":"~0.1"}}');
+    public function test_a_shadcn_configuration_file_left_over_beside_the_design_system_does_not_select_the_tailwind_layer(): void {
+        file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/vue3":"^3.0","reka-ui":"^2.0"}}');
+        $this->foundation('resources/css');
         file_put_contents($this->project . '/components.json', '{}');
 
         $this->run_('init');
 
         self::assertSame(['general', 'framework/laravel', 'package/design-system', 'package/inertia-vue'], $this->layersOfConfig());
+    }
+
+    #[DataProvider('cssRoots')]
+    public function test_the_foundation_file_is_found_in_the_css_root_of_each_stack(string $cssRoot): void {
+        file_put_contents($this->project . '/package.json', '{"dependencies":{"astro":"^7.0"}}');
+        $this->foundation($cssRoot);
+
+        $this->run_('init');
+
+        self::assertContains('package/design-system', $this->layersOfConfig());
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function cssRoots(): iterable {
+        yield 'Laravel' => ['resources/css'];
+        yield 'LSR' => ['assets/css'];
+        yield 'Astro' => ['src/styles'];
+    }
+
+    public function test_the_reka_ui_dependency_and_a_stylesheet_that_is_not_the_foundation_select_no_layer(): void {
+        file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/vue3":"^3.0","reka-ui":"^2.0"}}');
+        mkdir($this->project . '/resources/css', 0o777, true);
+        file_put_contents($this->project . '/resources/css/contract.css', ':root {}');
+
+        $this->run_('init');
+
+        self::assertSame(['general', 'framework/laravel', 'package/inertia-vue'], $this->layersOfConfig());
     }
 
     public function test_neither_styling_layer_is_selected_without_its_marker(): void {
@@ -53,9 +82,10 @@ final class StylingLayersTest extends TestCase
         self::assertSame(['general', 'framework/laravel', 'package/inertia-vue'], $this->layersOfConfig());
     }
 
-    public function test_a_react_project_keeps_its_own_styling_whatever_the_shadcn_file_and_the_kit_say(): void {
+    public function test_a_react_project_keeps_its_own_styling_whatever_the_shadcn_file_and_the_design_system_say(): void {
         file_put_contents($this->project . '/composer.json', '{"require":{"laravel/framework":"^13.0","inertiajs/inertia-laravel":"^3.0"}}');
-        file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/react":"^3.0","@esoul-cz/ui":"~0.1"}}');
+        file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/react":"^3.0","reka-ui":"^2.0"}}');
+        $this->foundation('resources/css');
         file_put_contents($this->project . '/components.json', '{}');
 
         $this->run_('init');
@@ -72,8 +102,8 @@ final class StylingLayersTest extends TestCase
 
     /** @return iterable<string, array{string, string}> */
     public static function conflictingLayers(): iterable {
-        yield 'the kit and Tailwind' => ['package/design-system', 'package/tailwind-shadcn'];
-        yield 'the kit and React' => ['package/design-system', 'package/laravel-inertia-react'];
+        yield 'the design system and Tailwind' => ['package/design-system', 'package/tailwind-shadcn'];
+        yield 'the design system and React' => ['package/design-system', 'package/laravel-inertia-react'];
         yield 'Tailwind and React' => ['package/tailwind-shadcn', 'package/laravel-inertia-react'];
     }
 
@@ -81,6 +111,12 @@ final class StylingLayersTest extends TestCase
         $this->config(json_encode(['layers' => ['general', 'framework/laravel', 'package/inertia-vue', 'package/tailwind-shadcn']], JSON_THROW_ON_ERROR));
 
         self::assertSame(['general', 'framework/laravel', 'package/inertia-vue', 'package/tailwind-shadcn'], ProjectConfig::load($this->project)->layers);
+    }
+
+    /** Writes the foundation file that the `design-system` addon copies into the CSS root. */
+    private function foundation(string $cssRoot): void {
+        mkdir($this->project . '/' . $cssRoot . '/design-system', 0o777, true);
+        file_put_contents($this->project . '/' . $cssRoot . '/design-system/contract.css', ':root {}');
     }
 
     /** @return list<string> */
