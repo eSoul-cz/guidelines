@@ -146,7 +146,7 @@ A widget the design system already has is not rebuilt. A widget carries a keyboa
 <!-- replace: framework/astro -->
 
 - Build mobile-first. The design's two frames (390 and 1440 px) are the reference widths, and the layout holds between them and beyond 1440 px.
-- Arrange with the layout primitives and container queries. A viewport breakpoint, where a composite needs one, uses a width listed in the token inventory, written the same in every file, because custom properties cannot be used in media queries.
+- Arrange with the layout primitives and container queries. A viewport breakpoint, where a component needs one, uses a width listed in the token inventory, written the same in every file, because custom properties cannot be used in media queries.
 - New UI works at the design's reference widths and, when the project supports dark mode, in dark mode (`light-dark()`).
 
 ## Design to component map
@@ -157,7 +157,7 @@ The design file is read through the Pencil MCP and never modified by the impleme
 
 - **Two documents hold the map**, in `docs/design-system/`: `tokens.md`, the token inventory, and `components.md`, the component map. Both are updated in the pull request that adds, renames or changes a token or a component.
 - `tokens.md` lists every token with its value or values, its role, whether it fills a contract token, and its **design source** (the design variable or node it comes from). A token without a design source is not added.
-- `components.md` maps each design node to a component of the design system (a kit component or a project's own) and its variant or slot, names the story that shows it, and records each deliberate deviation of a copied component from the template's version (what differs and why).
+- `components.md` holds the component map, a table with the columns `Pencil component › variant`, `Component`, `Props / variant` and `Status`. The status is `template` (the copy as the `design-system` addon shipped it), `edited` (the copy was changed; the reason is a row of the Deviations table) or `own` (a project's own component, not from the template). The Deviations table has the columns `Component`, `What differs from the template`, `Reason` and `Client approval`. The map also names the story that shows each component.
 - Frames used only as design aids (brand manual, export templates) are not built.
 - **Every component and variant has a story** in the project's Storybook; the stories replace a dev-only preview page, and no story is part of a production build.
 - Checking against the design is done with screenshots next to the design frame at 1440 and 390 px, not by eye ([testing.md](testing.md#design-system-tests)).
