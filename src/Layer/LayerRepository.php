@@ -23,8 +23,8 @@ final class LayerRepository
 
     public const string RESERVED_INDEX = 'index';
 
-    /** Package layers that adapt other package layers and so come after them in the catalog (`package/i18n` adds to the `package/inertia-vue` sections). */
-    private const array LAST_PACKAGES = ['package/i18n'];
+    /** Package layers that adapt other package layers and so come after them in the catalog, in this order (`package/i18n` adds to the `package/inertia-vue` sections, `package/design-system` replaces some of them). */
+    private const array LAST_PACKAGES = ['package/i18n', 'package/design-system'];
 
     private const string LAYER_PATTERN = '#^[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)?$#';
 
@@ -68,7 +68,7 @@ final class LayerRepository
             str_starts_with($layer, 'package/') => 3,
             default => 4,
         };
-        $late = static fn (string $layer): int => in_array($layer, self::LAST_PACKAGES, true) ? 1 : 0;
+        $late = static fn (string $layer): int => ($position = array_search($layer, self::LAST_PACKAGES, true)) === false ? 0 : $position + 1;
         usort($layers, static fn (string $a, string $b): int => [$rank($a), $late($a), $a] <=> [$rank($b), $late($b), $b]);
         if (($source = $this->source) !== null) {
             $layers = array_map(static fn (string $layer): string => LayerId::join($source, $layer), $layers);
