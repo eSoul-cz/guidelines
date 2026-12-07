@@ -5,71 +5,60 @@ title: Tools
 
 ## Design system
 
-The kit `@esoul-cz/ui` is a private package on the GitHub Packages npm registry. The Versions tables of the framework and package layers name no styling system; this section is the one for the kit.
+The kit is code in the project's repository, copied from the `design-system` template addon: there is no package, no registry and no token for it. The Versions tables of the framework and package layers name no styling system; this section is the one for the design system.
 
-### The kit package and its registry
+### Dependencies
 
-- The project depends on `@esoul-cz/ui` and on nothing the kit depends on ([Design system](frontend.md#design-system)). Below version 1.0 the dependency is pinned to a minor (`~0.y`), because a minor may break; from 1.0 it follows SemVer (`^1`).
-- **Taking a new version** is a pull request of its own: read the kit's `CHANGELOG.md` (every breaking change has a Migration note, and a removed polyfill names the browsers it drops), run `pnpm update @esoul-cz/ui`, then the checks below and a visual review of the stories.
-- The committed `.npmrc` names the registry of the scope, and nothing else about the kit:
-
-  ```ini
-  @esoul-cz:registry=https://npm.pkg.github.com
-  ```
-
-- **No token is committed, and none is written into the project `.npmrc`.** pnpm ignores a project-level `_authToken` line that reads an environment variable (`${NODE_AUTH_TOKEN}`), because a repository-controlled file must not decide where a token goes, so such a line only fails to authenticate. `PNPM_CONFIG_NPMRC_AUTH_FILE=.npmrc` is not a workaround: it turns the protection off.
-- `pnpm-workspace.yaml` lists the kit in `minimumReleaseAgeExclude` with a comment that names the reason (a package of the company's own, which the release-age rule is not meant for):
-
-  ```yaml
-  minimumReleaseAgeExclude:
-    # eSoul's own packages: published by the company, so the third-party release-age rule does not apply
-    - '@esoul-cz/*'
-  ```
-
-- **A developer's token** is a personal access token (classic) with `read:packages`. It is set at user level, outside the repository: a line in `~/.npmrc`, `//npm.pkg.github.com/:_authToken=<token>` (the value may be `${NODE_AUTH_TOKEN}` in that file), or `pnpm config set //npm.pkg.github.com/:_authToken <token>`, which writes pnpm's own `auth.ini`.
-- **CI** binds the token as `NODE_AUTH_TOKEN` for `pnpm install` and gives it to pnpm at user level, for example with `pnpm config set //npm.pkg.github.com/:_authToken "$NODE_AUTH_TOKEN"`. The shared pipeline libraries bind the token once slice J1 lands ([deployment.md](deployment.md)); until then CI cannot install the kit. It is never echoed to a log.
-- **An image build** mounts the token as a BuildKit secret file with the id `npmrc`, placed as the build user's `~/.npmrc` for the `pnpm install` step: never in a layer, a build argument or an `ENV`.
+- `reka-ui`, `@floating-ui/dom` and the polyfill packages are ordinary dependencies of the project, and so are Storybook, Playwright, `@axe-core/playwright` and `stylelint-declaration-strict-value` (the last three, and Storybook, as dev dependencies). They follow the project's normal dependency rules (the pnpm settings, the release-age rule, the update routine); the design system needs no scope line in `.npmrc`, no token and no exception in `pnpm-workspace.yaml`, in CI or in an image build.
+- A project component MAY build on `reka-ui` ([Project interactive components](frontend.md#project-interactive-components)).
 
 ### Commands
 
 ```bash
-pnpm storybook         # Storybook dev server: the project's stories and the kit's stories, with the project's tokens
+pnpm storybook         # Storybook dev server: the stories of the kit and of the project's own components, with the project's tokens
 pnpm storybook:build   # static Storybook build into storybook-static/ (read-only: writes only the ignored output)
-pnpm stylelint         # stylelint with the kit preset (read-only)
-pnpm eslint            # ESLint with the kit preset (read-only)
+pnpm stylelint         # stylelint with the project's configuration (read-only)
+pnpm test:a11y         # Playwright keyboard and axe specs of the widgets (playwright.a11y.config.ts) against storybook-static; local only
 ```
 
-- `pnpm stylelint` and `pnpm eslint` are read-only and run with the other checks of the stack. `pnpm storybook:build` runs before a pull request that adds or changes a composite, a variant or a token, because the interaction and axe tests of [testing.md](testing.md#design-system-tests) run against its output. Those Playwright tests run locally, never in the project's CI; the pull request records the result.
+- `pnpm stylelint` is read-only and runs with the other checks of the stack. `pnpm storybook:build` runs before a pull request that adds or changes a component, a variant or a token, because the specs of [testing.md](testing.md#design-system-tests) run against its output.
+- **`pnpm test:a11y` runs on a developer's machine only.** No Jenkinsfile, CI step or image build references it; the pull request that changes a widget's behaviour records the result.
 - `pnpm stylelint --fix` is an autofix, a developer action like `eslint:fix` and `format`: review the diff, then rerun the read-only command.
 - An agent runs `pnpm storybook` in the background and stops it when done, like the dev server.
 
 ### Storybook
 
 - Configuration is in `.storybook/main.ts` and `.storybook/preview.ts`; `preview.ts` imports the project's global CSS entry ([CSS architecture](frontend.md#css-architecture)), so every story renders with the project's tokens and layers.
-- `main.ts` loads the project's stories (`*.stories.ts` beside each composite) and the kit's stories from `@esoul-cz/ui/stories/*`, so kit components render with the project's tokens. Astro uses `@storybook-astro/framework`.
+- `main.ts` loads the stories beside every component (`*.stories.ts`, or the `.astro` stories of an Astro project, which uses `@storybook-astro/framework`). Storybook is the catalogue of the project's design system.
 - Storybook is a development tool: a dev dependency, never part of the production build or image, and not published as a site.
 
 ### Stylelint
 
-- `stylelint.config.mjs` extends the kit preset `@esoul-cz/ui/stylelint` and lists the files that declare custom properties in `referenceFiles`: `@esoul-cz/ui/css/contract.css` and the project's `tokens.css`. Without them the rule against unknown custom properties cannot tell a token from a typo.
-- The preset enforces strict values, no hex colours, no `!important`, no ids, no unknown custom properties and a description on every disable. A disable is the exception of [Design-system exceptions](frontend.md#design-system-exceptions); the preset is not loosened per project.
-- It covers the project's stylesheets and the `<style>` blocks of composites.
+- `stylelint.config.mjs` is the project's own file at the root, copied from the template; it extends the preset `lint/stylelint-preset.mjs` of the design-system folder, which uses `stylelint-declaration-strict-value`, and lists the files that declare custom properties in `referenceFiles`: `design-system/contract.css` and the project's `tokens.css`. Without them the rule against unknown custom properties cannot tell a token from a typo.
+- It enforces strict values, no hex colours, no `!important`, no ids, no unknown custom properties and a description on every disable. A disable is the exception of [Design-system exceptions](frontend.md#design-system-exceptions); the configuration is not loosened per project.
+- It covers the project's stylesheets, component CSS included.
 
-### ESLint presets
+### ESLint
 
-- `eslint.config.js` adds the preset of the stack after the project's own rules: `@esoul-cz/ui/eslint/vue` for Vue, `@esoul-cz/ui/eslint/astro` for Astro. They ban inline styles, `<style>` and `:style` outside the design system, and imports of `reka-ui` and of kit internals.
-- A project does not widen the presets; a deviation is the exception of [Design-system exceptions](frontend.md#design-system-exceptions).
+- The design-system folder holds `lint/eslint-plugin.mjs` and `lint/eslint-config.mjs` (Astro: `src/components/ui/lint/`), wired through the slots of the project's `eslint.config.js`. Its rules are prefixed `design-system/`: `no-engine-imports` bans `reka-ui`, `@floating-ui/*` and the polyfill packages outside the design-system folder (an own component inside it may use `reka-ui`), `no-deep-imports` allows outside it only the entry, `polyfills.ts` and the island entry, and `no-inline-style`, `no-style-block` and `no-style-binding` ban inline styles, `<style>` and `:style` outside it.
+- A project does not widen the rules; a deviation is the exception of [Design-system exceptions](frontend.md#design-system-exceptions).
+
+### Updates from the template
+
+- A fix or a new component of the template reaches the project as a template changelog entry. `esoul-project-update` applies the entries since the commit recorded in `.esoul/template.json` with a 3-way merge, one commit each, in one pull request; the project's edits of the copied files are the merge's "ours" side.
+- The project MAY decline an entry with a reason. A conflict is resolved in favour of the recorded deviation in `docs/design-system/components.md`, or the deviation is dropped there in the same pull request.
+- After an update: `pnpm stylelint`, `pnpm storybook:build`, a look at the stories of the changed components, and `pnpm test:a11y` locally when a widget changed ([testing.md](testing.md#design-system-tests)).
 
 ### Committed and generated files
 
 | Path | Kind |
 |---|---|
-| `.npmrc` | committed: the scope's registry line only, never a token |
-| `pnpm-workspace.yaml` | committed: `minimumReleaseAgeExclude` for `@esoul-cz/*` |
+| `<js-root>/design-system/` (Astro: `src/components/ui/`) | committed: the entry, `polyfills.ts` and one directory per component (component, CSS, story, widget spec); the project edits it |
+| `<css-root>/design-system/` (`layers.css`, `contract.css`) | committed: the foundation, copied from the template |
 | `tokens.css` and the CSS entries (the global one and any section entry) | committed, written by hand from the design ([Design tokens](frontend.md#design-tokens)) |
-| `.storybook/`, `stylelint.config.mjs`, `*.stories.ts` | committed |
-| `docs/design-system/tokens.md`, `docs/design-system/components.md` | committed, updated with every token and component change |
-| `storybook-static/` | build output: ignored, never edited and never committed |
-| `node_modules/@esoul-cz/ui` | installed package: never edited; a change goes to the kit |
+| `.storybook/`, `stylelint.config.mjs`, the lint folder of the design system (`lint/`), `playwright.a11y.config.ts` | committed |
+| `docs/design-system/tokens.md`, `docs/design-system/components.md` | committed, updated with every token and component change and every deviation from the template |
+| `.esoul/template.json` | committed, written by `esoul-project-update`; never edited by hand |
+| `storybook-static/`, `playwright-report/`, `test-results/` | output: ignored, never edited and never committed |
 
 - Nothing is generated from the design: there is no export or sync step, and no committed file claims to be one.

@@ -50,7 +50,7 @@ final class DesignSystemLayerTest extends TestCase
         self::assertStringNotContainsString('<!-- from: framework/laravel -->', $tailwind);
         self::assertStringContainsString('<!-- from: package/filament -->', $tailwind);
         self::assertStringContainsString('A Filament admin panel keeps Tailwind CSS', $this->section($laravel, 'Design-system exceptions'));
-        self::assertStringContainsString('the application\'s global CSS entry is the kit\'s', $this->section($laravel, 'Design-system exceptions'));
+        self::assertStringContainsString('the application\'s global CSS entry is the design system\'s', $this->section($laravel, 'Design-system exceptions'));
 
         $lsr = $this->render(['framework/lsr', 'package/inertia-vue', 'package/design-system'])['frontend'];
         self::assertStringNotContainsString("\n## Tailwind CSS\n", $lsr);

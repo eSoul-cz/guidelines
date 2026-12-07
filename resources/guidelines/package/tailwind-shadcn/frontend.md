@@ -3,7 +3,7 @@ title: Frontend
 ---
 # Project guidelines - Frontend
 
-The styling system of a project with this layer is Tailwind CSS with shadcn-vue. It is the layer of a project that has the `tailwind-shadcn` template addon: the baseline the templates had before the own component kit, kept for projects that started on it and for new ones that still choose it. Every rule that does not depend on the styling system stays in the framework and package layers. A project has this layer or `package/design-system`, never both. The Tailwind theme of a Filament admin panel is in `package/filament`.
+The styling system of a project with this layer is Tailwind CSS with shadcn-vue. It is the layer of a project that has the `tailwind-shadcn` template addon: the baseline the templates had before the own component kit (the `design-system` addon), kept for projects that started on it and for new ones that still choose it. Every rule that does not depend on the styling system stays in the framework and package layers. A project has this layer or `package/design-system`, never both. The Tailwind theme of a Filament admin panel is in `package/filament`.
 
 A rule that depends on the framework appears only for the project's own framework (Laravel with `package/inertia-vue`, LSR or Astro). The shadcn-vue rules hold for the Vue frontends only; an Astro project has no shadcn-vue.
 

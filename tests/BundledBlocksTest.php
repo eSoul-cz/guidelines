@@ -29,20 +29,20 @@ final class BundledBlocksTest extends TestCase
 
     /** @return iterable<string, array{list<string>, list<string>, list<string>}> layers, text the frontend has, text it has not */
     public static function stacks(): iterable {
-        yield 'Laravel, Inertia and the own kit' => [
+        yield 'Laravel, Inertia and the own design system' => [
             ['framework/laravel', 'package/inertia-vue', 'package/laravel-inertia', 'package/design-system'],
-            ['`resources/css/app.css`', '`resources/css/tokens.css`', '`@/design-system` (`<js-root>/design-system/index.ts`)', '`@esoul-cz/ui/vue`, `@esoul-cz/ui/css/*`'],
-            ['assets/css/app.css', 'assets/css/tokens.css', 'src/styles/global.css', 'src/styles/tokens.css', 'src/components/ui/index.ts', '@esoul-cz/ui/astro/<Name>.astro', 'scoped styles follow'],
+            ['`resources/css/app.css`', '`resources/css/tokens.css`', '`@/design-system` (`<js-root>/design-system/index.ts`)', '`resources/js/design-system/` holds', './ui/AppDialog/AppDialog.vue'],
+            ['assets/css/app.css', 'assets/css/tokens.css', 'src/styles/global.css', 'src/styles/tokens.css', 'src/components/ui/index.ts', 'src/components/ui/vue.ts', 'scoped styles follow'],
         ];
-        yield 'LSR and the own kit' => [
+        yield 'LSR and the own design system' => [
             ['framework/lsr', 'package/inertia-vue', 'package/design-system'],
-            ['`assets/css/app.css`', '`assets/css/tokens.css`', '`@/design-system` (`<js-root>/design-system/index.ts`)'],
-            ['resources/css/app.css', 'resources/css/tokens.css', 'src/styles/global.css', 'src/components/ui/index.ts', '@esoul-cz/ui/astro/<Name>.astro'],
+            ['`assets/css/app.css`', '`assets/css/tokens.css`', '`@/design-system` (`<js-root>/design-system/index.ts`)', '`assets/js/design-system/` holds'],
+            ['resources/js/design-system/', 'resources/css/app.css', 'resources/css/tokens.css', 'src/styles/global.css', 'src/components/ui/index.ts', 'src/components/ui/vue.ts'],
         ];
-        yield 'Astro and the own kit' => [
+        yield 'Astro and the own design system' => [
             ['framework/astro', 'package/design-system'],
-            ['`src/styles/global.css`', '`src/styles/tokens.css`', '`src/components/ui/index.ts`', '`@esoul-cz/ui/astro/<Name>.astro`, `@esoul-cz/ui/css/*`', "scoped styles follow the Scoped styles rules"],
-            ['resources/css/app.css', 'assets/css/app.css', 'assets/css/tokens.css', '@/design-system', '@esoul-cz/ui/vue'],
+            ['`src/styles/global.css`', '`src/styles/tokens.css`', '`src/components/ui/index.ts`', 'src/components/ui/vue.ts', "scoped styles follow the Scoped styles rules"],
+            ['resources/css/app.css', 'assets/css/app.css', 'assets/css/tokens.css', '@/design-system', './ui/AppDialog/AppDialog.vue'],
         ];
         yield 'Laravel, Inertia and Tailwind' => [
             ['framework/laravel', 'package/inertia-vue', 'package/laravel-inertia', 'package/tailwind-shadcn'],

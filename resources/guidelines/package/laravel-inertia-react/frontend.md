@@ -18,7 +18,7 @@ A Filament admin panel is a separate user interface: the Inertia and React rules
 
 The pages are Inertia (`@inertiajs/react`) with React and TypeScript, with Laravel Wayfinder for routes and Vitest for frontend tests, on top of the Vite setup above. `<js-root>` is `resources/js`. The structure, design system, component, TypeScript, Inertia data flow, forms and frontend test rules are the React sections of this file; this layer adds the Laravel server side, Wayfinder and bundling.
 
-The user interface is styled with Tailwind CSS ([Tailwind CSS](#tailwind-css)) on shadcn/ui primitives ([Design system](#design-system)). The kit of `package/design-system` has no React build, so a React project has neither `package/design-system` nor `package/tailwind-shadcn`.
+The user interface is styled with Tailwind CSS ([Tailwind CSS](#tailwind-css)) on shadcn/ui primitives ([Design system](#design-system)). The `design-system` template addon has no React variant, so a React project has neither `package/design-system` nor `package/tailwind-shadcn`.
 
 ## Inertia server side
 
