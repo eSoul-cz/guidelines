@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Esoul\Guidelines\Detect;
 
-/** Detects guideline layers from `composer.json` and `package.json` dependencies. */
+/** Detects guideline layers from `composer.json` and `package.json` dependencies, and from `components.json` for the Tailwind and shadcn-vue styling layer. */
 final class StackDetector
 {
     /** @var array<string, string> composer package => layer */
@@ -23,10 +23,14 @@ final class StackDetector
         'package/laravel-inertia' => ['laravel/framework', 'inertiajs/inertia-laravel'],
     ];
 
+    /** The configuration file of shadcn-vue, which the `package/tailwind-shadcn` layer is detected from. */
+    private const string SHADCN_CONFIG = 'components.json';
+
     /** @var array<string, string> npm package => layer */
     private const array NPM = [
         'astro' => 'framework/astro',
         '@inertiajs/vue3' => 'package/inertia-vue',
+        '@esoul-cz/ui' => 'package/design-system',
     ];
 
     /** @var array<string, array{0: string, 1: string}> layer => [detected layer, npm package] that must both be present (a client variant of a server layer) */
@@ -72,6 +76,13 @@ final class StackDetector
             if (isset($found[$required]) && in_array($package, $npm, true)) {
                 $found[$layer] = true;
             }
+        }
+        // The two styling layers exclude each other and the React layer carries its own Tailwind and shadcn/ui rules: the kit dependency decides for
+        // `package/design-system`, the shadcn configuration file for `package/tailwind-shadcn` only when neither of the others applies.
+        if (isset($found['package/laravel-inertia-react'])) {
+            unset($found['package/design-system']);
+        } elseif ( ! isset($found['package/design-system']) && is_file($root . '/' . self::SHADCN_CONFIG)) {
+            $found['package/tailwind-shadcn'] = true;
         }
         if (isset($found['framework/laravel']) && ($engine = $this->databaseLayer($root . '/.env.example')) !== null) {
             $found[$engine] = true;
