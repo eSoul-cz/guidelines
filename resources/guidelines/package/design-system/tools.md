@@ -27,7 +27,7 @@ The kit `@esoul-cz/ui` is a private package on the GitHub Packages npm registry.
   ```
 
 - **A developer's token** is a personal access token (classic) with `read:packages`. It is set at user level, outside the repository: a line in `~/.npmrc`, `//npm.pkg.github.com/:_authToken=<token>` (the value may be `${NODE_AUTH_TOKEN}` in that file), or `pnpm config set //npm.pkg.github.com/:_authToken <token>`, which writes pnpm's own `auth.ini`.
-- **CI** binds the token as `NODE_AUTH_TOKEN` for `pnpm install` and gives it to pnpm at user level, for example with `pnpm config set //npm.pkg.github.com/:_authToken "$NODE_AUTH_TOKEN"`; the shared pipeline libraries do this ([deployment.md](deployment.md)). It is never echoed to a log.
+- **CI** binds the token as `NODE_AUTH_TOKEN` for `pnpm install` and gives it to pnpm at user level, for example with `pnpm config set //npm.pkg.github.com/:_authToken "$NODE_AUTH_TOKEN"`. The shared pipeline libraries bind the token once slice J1 lands ([deployment.md](deployment.md)); until then CI cannot install the kit. It is never echoed to a log.
 - **An image build** mounts the token as a BuildKit secret file with the id `npmrc`, placed as the build user's `~/.npmrc` for the `pnpm install` step: never in a layer, a build argument or an `ENV`.
 
 ### Commands
@@ -45,7 +45,7 @@ pnpm eslint            # ESLint with the kit preset (read-only)
 
 ### Storybook
 
-- Configuration is in `.storybook/main.ts` and `.storybook/preview.ts`; `preview.ts` imports the project's CSS entry ([CSS architecture](frontend.md#css-architecture)), so every story renders with the project's tokens and layers.
+- Configuration is in `.storybook/main.ts` and `.storybook/preview.ts`; `preview.ts` imports the project's global CSS entry ([CSS architecture](frontend.md#css-architecture)), so every story renders with the project's tokens and layers.
 - `main.ts` loads the project's stories (`*.stories.ts` beside each composite) and the kit's stories from `@esoul-cz/ui/stories/*`, so kit components render with the project's tokens. Astro uses `@storybook-astro/framework`.
 - Storybook is a development tool: a dev dependency, never part of the production build or image, and not published as a site.
 
@@ -66,7 +66,7 @@ pnpm eslint            # ESLint with the kit preset (read-only)
 |---|---|
 | `.npmrc` | committed: the scope's registry line only, never a token |
 | `pnpm-workspace.yaml` | committed: `minimumReleaseAgeExclude` for `@esoul-cz/*` |
-| `tokens.css` and the CSS entry | committed, written by hand from the design ([Design tokens](frontend.md#design-tokens)) |
+| `tokens.css` and the CSS entries (the global one and any section entry) | committed, written by hand from the design ([Design tokens](frontend.md#design-tokens)) |
 | `.storybook/`, `stylelint.config.mjs`, `*.stories.ts` | committed |
 | `docs/design-system/tokens.md`, `docs/design-system/components.md` | committed, updated with every token and component change |
 | `storybook-static/` | build output: ignored, never edited and never committed |

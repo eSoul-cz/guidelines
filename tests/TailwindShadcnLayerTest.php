@@ -144,7 +144,8 @@ final class TailwindShadcnLayerTest extends TestCase
         foreach ([self::TAILWIND, self::DESIGN_SYSTEM] as $styling) {
             $section = $this->section($this->render(['framework/laravel', 'package/inertia-vue', 'package/laravel-inertia', 'package/filament', $styling])['frontend'], 'Tailwind CSS');
 
-            self::assertSame(1, substr_count($section, '<!-- from: ' . $styling . ' -->'), $styling);
+            // The design-system layer has no Tailwind section: the panel's rules are the whole section there.
+            self::assertSame($styling === self::TAILWIND ? 1 : 0, substr_count($section, '<!-- from: ' . $styling . ' -->'), $styling);
             self::assertSame(1, substr_count($section, '<!-- from: package/filament -->'), $styling);
             self::assertStringNotContainsString('<!-- from: framework/laravel -->', $section, $styling);
         }

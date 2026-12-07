@@ -43,16 +43,18 @@ final class DesignSystemLayerTest extends TestCase
         }
     }
 
-    public function test_the_tailwind_section_states_that_the_ui_has_none_and_filament_still_appends(): void {
-        $laravel = $this->section($this->render(['framework/laravel', 'package/filament', 'package/design-system'])['frontend'], 'Tailwind CSS');
-        self::assertStringNotContainsString('<!-- from: framework/laravel -->', $laravel);
-        self::assertStringNotContainsString('(`@theme`)', $laravel);
-        self::assertStringContainsString('<!-- from: package/design-system -->', $laravel);
-        self::assertStringContainsString('<!-- from: package/filament -->', $laravel);
+    public function test_the_layer_has_no_tailwind_section_so_a_filament_project_gets_the_panels_alone_and_the_exceptions_name_the_panel(): void {
+        $laravel = $this->render(['framework/laravel', 'package/filament', 'package/design-system'])['frontend'];
+        $tailwind = $this->section($laravel, 'Tailwind CSS');
+        self::assertStringNotContainsString('<!-- from: package/design-system -->', $tailwind);
+        self::assertStringNotContainsString('<!-- from: framework/laravel -->', $tailwind);
+        self::assertStringContainsString('<!-- from: package/filament -->', $tailwind);
+        self::assertStringContainsString('A Filament admin panel keeps Tailwind CSS', $this->section($laravel, 'Design-system exceptions'));
+        self::assertStringContainsString('the application\'s global CSS entry is the kit\'s', $this->section($laravel, 'Design-system exceptions'));
 
-        $lsr = $this->section($this->render(['framework/lsr', 'package/inertia-vue', 'package/design-system'])['frontend'], 'Tailwind CSS');
+        $lsr = $this->render(['framework/lsr', 'package/inertia-vue', 'package/design-system'])['frontend'];
+        self::assertStringNotContainsString("\n## Tailwind CSS\n", $lsr);
         self::assertStringNotContainsString('@tailwindcss/vite', $lsr);
-        self::assertSame(1, substr_count($lsr, '<!-- from: package/design-system -->'));
     }
 
     public function test_the_astro_sections_that_name_tailwind_are_replaced_and_the_rest_of_the_layer_stays(): void {
@@ -85,7 +87,7 @@ final class DesignSystemLayerTest extends TestCase
             }
         }
 
-        return array_map(static fn (array $sources): string => new Merger()->merge($sources)->markdown, $byName);
+        return array_map(static fn (array $sources): string => new Merger()->merge($sources, ['general', ...$layers])->markdown, $byName);
     }
 
     private function section(string $markdown, string $heading): string {
