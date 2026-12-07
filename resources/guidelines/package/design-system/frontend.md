@@ -22,7 +22,7 @@ The design system of a project with this layer is the kit `@esoul-cz/ui` plus th
 The design system has two parts: the kit `@esoul-cz/ui`, a versioned package, and the project's **composites**, components that compose kit components for the project.
 
 <!-- when: any: framework/laravel, framework/lsr -->
-- **One entry point.** Pages, layouts and application components import UI only from the project's design-system entry, `@/design-system` (`<js-root>/design-system/index.ts`). The entry re-exports the kit's `App*` components (`@esoul-cz/ui/vue`) and exports the project's composites.
+- **One entry point.** Pages, layouts and application components import UI only from the project's design-system entry, `@/design-system` (`<js-root>/design-system/index.ts`). The entry re-exports the kit's `App*` components, each from its own entry (`export { AppDialog } from '@esoul-cz/ui/vue/AppDialog'`, never from the `@esoul-cz/ui/vue` barrel, so a page loads only the CSS of the components it uses), and exports the project's composites.
 <!-- /when -->
 <!-- when: framework/astro -->
 - **One entry point.** Pages, layouts and application components import UI only from the project's design-system entry, `src/components/ui/index.ts`. The entry re-exports the kit's `App*` components (`@esoul-cz/ui/astro/<Name>.astro`) and exports the project's composites.
@@ -32,7 +32,7 @@ The design system has two parts: the kit `@esoul-cz/ui`, a versioned package, an
 - **A composite is the only place in the project that has a `<style>` block**; its rules follow [CSS architecture](#css-architecture). A composite builds on kit components and native elements and reads only tokens.
 - **The design system is domain-independent.** Its modules MUST NOT import pages, application components, models, payload contracts, generated route modules or Inertia, and contain no domain names, rules, routes or copy.
 <!-- when: any: framework/laravel, framework/lsr -->
-- **Kit paths.** A project imports from the kit only its public entry points: `@esoul-cz/ui/vue`, `@esoul-cz/ui/css/*`, `@esoul-cz/ui/polyfills` and the lint presets and stories named in [tools.md](tools.md#design-system). A project MUST NOT import `reka-ui`, a path inside the kit's source, or a package the kit depends on (`@floating-ui/dom`, a polyfill), and MUST NOT depend on them in its `package.json`.
+- **Kit paths.** A project imports from the kit only its public entry points: `@esoul-cz/ui/vue/<Name>` (one per component; the design-system entry imports these, not the barrel), `@esoul-cz/ui/vue`, `@esoul-cz/ui/css/*`, `@esoul-cz/ui/polyfills` and the lint presets and stories named in [tools.md](tools.md#design-system). A project MUST NOT import `reka-ui`, a path inside the kit's source, or a package the kit depends on (`@floating-ui/dom`, a polyfill), and MUST NOT depend on them in its `package.json`.
 <!-- /when -->
 <!-- when: framework/astro -->
 - **Kit paths.** A project imports from the kit only its public entry points: `@esoul-cz/ui/astro/<Name>.astro`, `@esoul-cz/ui/css/*`, `@esoul-cz/ui/polyfills` and the lint presets and stories named in [tools.md](tools.md#design-system). A project MUST NOT import `reka-ui`, a path inside the kit's source, or a package the kit depends on (`@floating-ui/dom`, a polyfill), and MUST NOT depend on them in its `package.json`.

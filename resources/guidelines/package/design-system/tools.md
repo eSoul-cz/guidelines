@@ -39,7 +39,7 @@ pnpm stylelint         # stylelint with the kit preset (read-only)
 pnpm eslint            # ESLint with the kit preset (read-only)
 ```
 
-- `pnpm stylelint` and `pnpm eslint` are read-only and run with the other checks of the stack. `pnpm storybook:build` runs before a pull request that adds or changes a composite, a variant or a token, because the interaction and axe tests of [testing.md](testing.md#design-system-tests) run against its output.
+- `pnpm stylelint` and `pnpm eslint` are read-only and run with the other checks of the stack. `pnpm storybook:build` runs before a pull request that adds or changes a composite, a variant or a token, because the interaction and axe tests of [testing.md](testing.md#design-system-tests) run against its output. Those Playwright tests run locally, never in the project's CI; the pull request records the result.
 - `pnpm stylelint --fix` is an autofix, a developer action like `eslint:fix` and `format`: review the diff, then rerun the read-only command.
 - An agent runs `pnpm storybook` in the background and stops it when done, like the dev server.
 
