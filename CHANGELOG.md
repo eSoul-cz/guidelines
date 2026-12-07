@@ -4,6 +4,15 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
 
 ## [Unreleased]
 
+### Changed
+
+- Review rules that recurred across a client's reviews ([#35](https://github.com/eSoul-cz/guidelines/issues/35)):
+  - `general/workflow.md` › Pull requests: before the first review the description maps every case the issue names to its test, its evidence or `not covered: <reason>`, and attaches the evidence the issue asks for. `general/code-review.md` › What a reviewer checks against, item 1: a criterion is read as wide as its words, and a case missing from the map is a finding.
+  - `general/testing.md` › Regression tests: the proof that the test fails without the fix is one line in the description, `reverted <change> → <test> fails`, written once and not repeated in every review round. A review-round fix still needs a test only when it fixes a bug.
+  - Forms in `package/laravel-inertia-react/frontend.md` and `package/inertia-vue/frontend.md`: an edit submits only the changed fields, and a request's outcome comes only from its own callbacks, never from the form's shared error state. `framework/laravel/requests-and-validation.md` › Partial updates: the handler merges the sent fields onto the row it reads under the lock.
+  - `framework/laravel/cqrs.md` › Writing commands: a check made before the lock (a policy, a state, a status) runs again under it, and a handler that locks rows of more than one kind keeps the module's one documented lock order. The same line in `framework/lsr/architecture.md` › Queries that stay correct on real data, with a pointer from `package/lsr-cqrs/cqrs.md` › Writing commands.
+  - Not adopted: an idempotency key on every retryable create (a project ADR for creates with money or external side effects), and a test of the scope change between a bus check and the lock (policies stay the place of authorization, [#25](https://github.com/eSoul-cz/guidelines/issues/25)).
+
 ## [0.9.0] - 2026-12-01
 
 Internationalisation guidelines for the eSoul template addon `i18n` ([ADR-0007](https://github.com/eSoul-cz/esoul-infrastructure/blob/master/docs/adr/0007-i18n-addon.md)): the new layer `package/i18n` holds the rules of the text catalog, and a flag in the Wayfinder CI note is renamed.

@@ -83,6 +83,7 @@ Application code is grouped by **technical layer** under `src/` (PSR-4 namespace
 - A join or a correlated subquery on a mapping table (codes to ids, external keys to records) MUST match at most one row per outer row: back it with a unique index. A MariaDB or MySQL `_ci` collation compares case and accents insensitively, so keys that differ only in case or accents collide; check the collation of a text key.
 - A count reported back (imported, updated, skipped) comes from the rows the statement affected, not from a total computed beforehand.
 - Check-then-act on shared state uses a conditional `UPDATE`, a unique constraint or a lock, never read, decide and write back unguarded.
+- A check made before a lock (a permission, a state, a status) runs again on the locked row before the write. Code that locks rows of more than one kind locks them in one order that the module documents, the same everywhere.
 
 ## Caching
 
