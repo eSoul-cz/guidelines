@@ -158,13 +158,13 @@ final class TailwindShadcnLayerTest extends TestCase
         $react = $this->section($this->render(['framework/laravel', 'package/laravel-inertia', 'package/laravel-inertia-react'])['frontend'], 'Tailwind CSS');
         $laravel = $this->parts(self::TAILWIND)['frontend']['tailwind css'] ?? null;
         self::assertNotNull($laravel);
+        self::assertSame(1, preg_match('/<!-- when: framework\/laravel -->\n(.*?)\n<!-- \/when -->/s', $laravel, $block));
 
-        foreach (explode("\n", $laravel) as $line) {
-            if (str_starts_with($line, '- **Laravel.** ')) {
-                self::assertStringContainsString('- ' . substr($line, strlen('- **Laravel.** ')), $react, 'the React Tailwind rules drifted from the Laravel ones of the Tailwind layer');
-            }
+        $rules = array_filter(explode("\n", $block[1]), static fn (string $line): bool => str_starts_with($line, '- '));
+        self::assertCount(4, $rules);
+        foreach ($rules as $rule) {
+            self::assertStringContainsString($rule, $react, 'the React Tailwind rules drifted from the Laravel ones of the Tailwind layer');
         }
-        self::assertSame(4, substr_count($laravel, '- **Laravel.** '));
     }
 
     /** @return list<string> layers named by the replace marker at the start of `$body` */
@@ -204,7 +204,7 @@ final class TailwindShadcnLayerTest extends TestCase
             }
         }
 
-        return array_map(static fn (array $sources): string => new Merger()->merge($sources)->markdown, $byName);
+        return array_map(static fn (array $sources): string => new Merger()->merge($sources, ['general', ...$layers])->markdown, $byName);
     }
 
     private function section(string $markdown, string $heading): string {
