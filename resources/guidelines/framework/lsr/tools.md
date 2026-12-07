@@ -19,7 +19,7 @@ This file lists the tools the project uses and how to run them.
 | PHP tests            | PHPUnit 13, paratest                                                                             |
 | Node                 | 26                                                                                               |
 | Package manager      | pnpm 12 (the latest release, `packageManager`)                                              |
-| Frontend build       | Vite 8, Vue 3, Inertia 3, TypeScript, Tailwind CSS 4                                             |
+| Frontend build       | Vite 8, Vue 3, Inertia 3, TypeScript                                                             |
 | Frontend checks      | ESLint (flat config), Prettier (printWidth 150, tabWidth 4), `vue-tsc`, Vitest                   |
 
 - `composer.json`, `composer.lock`, `package.json` and `pnpm-lock.yaml` are authoritative for installed versions.

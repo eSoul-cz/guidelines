@@ -3,7 +3,7 @@ title: Frontend
 ---
 # Project guidelines - Frontend
 
-The design system of a project with this layer is the kit `@esoul-cz/ui` plus the project's own composites, written in plain modern CSS; the application's user interface uses no Tailwind CSS and no shadcn-vue. Where another section of this file or of [tools.md](tools.md) still names shadcn-vue, Reka UI, `design-system/ui`, `components.json`, `cn()`, `assets/css/tailwind.css`, Tailwind CSS or `@theme` for the application's user interface, the sections of this layer (Design system, Design tokens, CSS architecture, Pages from components) hold instead, and the CSS entry is the one named in [CSS architecture](#css-architecture). A deliberate deviation from the design is recorded in `docs/design-system/` ([Design to component map](#design-to-component-map)), not in `README.md`. The kit has no React entry: a project with `package/laravel-inertia-react` does not select this layer. A Filament admin panel is outside it ([Design-system exceptions](#design-system-exceptions)).
+The design system of a project with this layer is the kit `@esoul-cz/ui` plus the project's own composites, written in plain modern CSS; the application's user interface uses no Tailwind CSS and no shadcn-vue. The framework and package layers do not name a styling system; the styling rules are the sections of this layer (Design system, Design tokens, CSS architecture, Pages from components), and the CSS entry is the one named in [CSS architecture](#css-architecture). A project has this layer or `package/tailwind-shadcn`, never both. A deliberate deviation from the design is recorded in `docs/design-system/` ([Design to component map](#design-to-component-map)), not in `README.md`. The kit has no React entry: a project with `package/laravel-inertia-react` does not select this layer. A Filament admin panel is outside it ([Design-system exceptions](#design-system-exceptions)).
 
 ## Project structure and locality
 
@@ -60,8 +60,6 @@ The design system has two parts: the kit `@esoul-cz/ui`, a versioned package, an
 - In Astro, a composite's scoped styles follow the Scoped styles rules below, inside `@layer components`; a stylesheet shared by several composites is in `src/styles/` and is imported by the CSS entry.
 
 ## Tailwind CSS
-
-<!-- replace: framework/laravel, framework/lsr -->
 
 - The application's user interface and the design system do not use Tailwind CSS: it is not installed for them, and there is no `tailwind.config.js`, `@theme` block or Tailwind Vite plugin in the application's CSS. Styling follows [CSS architecture](#css-architecture) and [Design tokens](#design-tokens).
 - Only the theme of a Filament admin panel (a Laravel project) keeps Tailwind CSS ([Design-system exceptions](#design-system-exceptions)). It is a separate Tailwind build with its own CSS entry (the theme file Filament generates), which declares the theme's tokens; the application's CSS entry is the kit's and is not that file. The Tailwind rules of the Filament layer apply to the theme and to nothing else.

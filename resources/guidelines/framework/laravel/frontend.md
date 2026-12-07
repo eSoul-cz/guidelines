@@ -1,26 +1,19 @@
 ---
 title: Frontend
 order: 150
-summary: Vite and asset builds, Tailwind CSS tokens, pnpm and the frontend commands that hold for every Laravel user interface.
+summary: Vite and asset builds, pnpm and the frontend commands that hold for every Laravel user interface.
 ---
 # Project guidelines - Frontend
 
 ## Stack
 
-Vite builds the frontend assets, styled with Tailwind CSS, on Node with pnpm. `package.json` and its lockfile are authoritative for versions ([tools.md](tools.md#versions)).
+Vite builds the frontend assets on Node with pnpm. `package.json` and its lockfile are authoritative for versions ([tools.md](tools.md#versions)).
 
-A Filament admin panel is a separate user interface: the Inertia and Vue rules do not apply to it. Only the Vite, Tailwind CSS and command rules of this file hold for its theme.
+A Filament admin panel is a separate user interface: the Inertia and Vue rules do not apply to it. Only the Vite and command rules of this file hold for its theme; the theme's CSS follows the Filament layer.
 
 ## Vite and bundling
 
 - Vite builds the frontend assets with the Laravel plugin (`@vite` in Blade views, the Laravel Vite entry points); `pnpm build` is part of CI.
-
-## Tailwind CSS
-
-- Tailwind CSS, configured CSS-first in `resources/css/app.css` (the version is in [tools.md](tools.md#versions)); no JavaScript Tailwind configuration and no deprecated utilities of earlier majors.
-- Colours, type, spacing and radii come from the semantic design tokens declared in `app.css` (`@theme`), which mirror the project's design source. Use semantic colours (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`); no hex values and no arbitrary values where a token or a standard utility exists.
-- New UI works at the application's responsive breakpoints and, when the project supports dark mode, in dark mode.
-- Global CSS is limited to tokens, base styles and genuinely global behaviour.
 
 ## Frontend commands
 

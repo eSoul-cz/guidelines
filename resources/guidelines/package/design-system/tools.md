@@ -5,7 +5,7 @@ title: Tools
 
 ## Design system
 
-The kit `@esoul-cz/ui` is a private package on the GitHub Packages npm registry. The rows of the Versions tables that name Tailwind CSS or shadcn-vue for the application's user interface do not apply to a project with this layer.
+The kit `@esoul-cz/ui` is a private package on the GitHub Packages npm registry. The Versions tables of the framework and package layers name no styling system; this section is the one for the kit.
 
 ### The kit package and its registry
 

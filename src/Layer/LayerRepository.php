@@ -23,8 +23,8 @@ final class LayerRepository
 
     public const string RESERVED_INDEX = 'index';
 
-    /** Package layers that adapt other package layers and so come after them in the catalog, in this order (`package/i18n` adds to the `package/inertia-vue` sections, `package/design-system` replaces some of them). */
-    private const array LAST_PACKAGES = ['package/i18n', 'package/design-system'];
+    /** Package layers that adapt other package layers and so come after them in the catalog, in this order (`package/i18n` adds to the `package/inertia-vue` sections, `package/design-system` replaces some of them, `package/tailwind-shadcn` adds the styling rules to the sections of the neutral layers). */
+    private const array LAST_PACKAGES = ['package/i18n', 'package/design-system', 'package/tailwind-shadcn'];
 
     private const string LAYER_PATTERN = '#^[a-z0-9][a-z0-9-]*(/[a-z0-9][a-z0-9-]*)?$#';
 

@@ -30,7 +30,7 @@ final class DesignSystemLayerTest extends TestCase
         self::assertSame(1, substr_count($output['tools'], "\n## Design system\n"));
     }
 
-    public function test_the_design_system_section_replaces_the_shadcn_vue_text_of_the_vue_and_lsr_layers(): void {
+    public function test_the_design_system_section_replaces_the_neutral_text_of_the_vue_and_lsr_layers_and_none_of_the_tailwind_rules_come_along(): void {
         foreach ([['framework/laravel', 'package/inertia-vue'], ['framework/lsr', 'package/inertia-vue']] as $stack) {
             $section = $this->section($this->render([...$stack, 'package/design-system'])['frontend'], 'Design system');
 
@@ -43,13 +43,12 @@ final class DesignSystemLayerTest extends TestCase
         }
     }
 
-    public function test_the_tailwind_sections_of_laravel_and_lsr_are_replaced_and_filament_still_appends(): void {
+    public function test_the_tailwind_section_states_that_the_ui_has_none_and_filament_still_appends(): void {
         $laravel = $this->section($this->render(['framework/laravel', 'package/filament', 'package/design-system'])['frontend'], 'Tailwind CSS');
         self::assertStringNotContainsString('<!-- from: framework/laravel -->', $laravel);
         self::assertStringNotContainsString('(`@theme`)', $laravel);
         self::assertStringContainsString('<!-- from: package/design-system -->', $laravel);
         self::assertStringContainsString('<!-- from: package/filament -->', $laravel);
-        self::assertLessThan(strpos($laravel, '<!-- from: package/filament -->'), strpos($laravel, '<!-- from: package/design-system -->'));
 
         $lsr = $this->section($this->render(['framework/lsr', 'package/inertia-vue', 'package/design-system'])['frontend'], 'Tailwind CSS');
         self::assertStringNotContainsString('@tailwindcss/vite', $lsr);
