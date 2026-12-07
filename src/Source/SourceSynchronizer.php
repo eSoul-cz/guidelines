@@ -71,7 +71,7 @@ final readonly class SourceSynchronizer
                     $locked = null; // the lock says nothing about the new url or ref
                 }
 
-                if ($locked !== null && $state !== null && ! $updating && ! $state['incomplete'] && $state['handEdits'] === []) {
+                if ($locked !== null && ! $updating && ! $state['incomplete'] && $state['handEdits'] === []) {
                     // The copy is whole and untouched: trust it, but a copy that needs a newer installer is still an error.
                     $this->assertCopyUsable($name, $spec->url);
                     $lockSources[$name] = new LockSource($locked->url, $locked->ref, $locked->commit, $state['desired']);
@@ -93,7 +93,7 @@ final readonly class SourceSynchronizer
                 $files = $this->copiedFiles($name, $checkout, $selected, $spec->url);
                 $new = new LockSource($spec->url, $spec->ref, $checkout->commit, $files);
 
-                if ($locked !== null && $state !== null && $locked->commit === $checkout->commit && ! $state['incomplete'] && $state['handEdits'] === [] && $state['desired'] === $files) {
+                if ($locked !== null && $locked->commit === $checkout->commit && ! $state['incomplete'] && $state['handEdits'] === [] && $state['desired'] === $files) {
                     // Nothing new on the ref: keep the copy as it is (without the files of the layers that were deselected).
                     $checkout->cleanup();
                     unset($checkouts[$name]);
