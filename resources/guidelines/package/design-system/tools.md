@@ -40,7 +40,7 @@ pnpm test:a11y         # Playwright keyboard and axe specs of the widgets (playw
 
 ### ESLint
 
-- The design-system folder holds `lint/eslint-plugin.mjs` and `lint/eslint-config.mjs` (Astro: `src/components/ui/lint/`), wired through the slots of the project's `eslint.config.js`. Its rules are prefixed `design-system/`: `no-engine-imports` bans `reka-ui`, `@floating-ui/*` and the polyfill packages outside the design-system folder (an own component inside it may use `reka-ui`), `no-deep-imports` allows outside it only the entry, `polyfills.ts` and the island entry, and `no-inline-style`, `no-style-block` and `no-style-binding` ban inline styles, `<style>` and `:style` outside it.
+- The design-system folder holds `lint/eslint-plugin.mjs` and `lint/eslint-config.mjs` (Astro: `src/components/ui/lint/`), wired through the slots of the project's `eslint.config.js`. Its rules are prefixed `design-system/`: `no-engine-imports` bans `reka-ui`, `@floating-ui/*` and the polyfill packages outside the design-system folder (an own component inside it may use `reka-ui`), `no-deep-imports` allows outside it only the entry, `polyfills.ts` and the island entry, and `no-inline-style`, `no-style-block` and `no-style-binding` ban inline styles, `<style>` and `:style` outside it; inside the design system (`components/ui/`, `design-system/`) a `style` attribute MAY set custom properties only, for per-instance values, and elsewhere `no-inline-style` forbids any `style` attribute.
 - A project does not widen the rules; a deviation is the exception of [Design-system exceptions](frontend.md#design-system-exceptions).
 
 ### Updates from the template
