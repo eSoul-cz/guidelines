@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Esoul\Guidelines\Detect;
 
-/** Detects guideline layers from `composer.json` and `package.json` dependencies, and from files of the styling addons: the design-system foundation (`contract.css`) and `components.json` of shadcn-vue. */
+/** Detects guideline layers from `composer.json` and `package.json` dependencies, and from files of the styling addons: the design-system foundation (`layers.css`) and `components.json` of shadcn-vue. */
 final class StackDetector
 {
     /** @var array<string, string> composer package => layer */
@@ -28,9 +28,9 @@ final class StackDetector
 
     /** The files of the `design-system` template addon's foundation, one per framework's CSS root, which the `package/design-system` layer is detected from. */
     private const array DESIGN_SYSTEM_MARKERS = [
-        'resources/css/design-system/contract.css',
-        'assets/css/design-system/contract.css',
-        'src/styles/design-system/contract.css',
+        'resources/css/design-system/layers.css',
+        'assets/css/design-system/layers.css',
+        'src/styles/design-system/layers.css',
     ];
 
     /** @var array<string, string> npm package => layer */
@@ -109,7 +109,7 @@ final class StackDetector
         return $layers;
     }
 
-    /** Whether the project has the foundation of the `design-system` addon: its `contract.css` in the CSS root of the stack. */
+    /** Whether the project has the foundation of the `design-system` addon: its `layers.css` in the CSS root of the stack. */
     private function hasDesignSystem(string $root): bool {
         foreach (self::DESIGN_SYSTEM_MARKERS as $marker) {
             if (is_file($root . '/' . $marker)) {

@@ -67,7 +67,7 @@ final class StylingLayersTest extends TestCase
     public function test_the_reka_ui_dependency_and_a_stylesheet_that_is_not_the_foundation_select_no_layer(): void {
         file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/vue3":"^3.0","reka-ui":"^2.0"}}');
         mkdir($this->project . '/resources/css', 0o777, true);
-        file_put_contents($this->project . '/resources/css/contract.css', ':root {}');
+        file_put_contents($this->project . '/resources/css/tokens.css', ':root {}');
 
         $this->run_('init');
 
@@ -116,7 +116,7 @@ final class StylingLayersTest extends TestCase
     /** Writes the foundation file that the `design-system` addon copies into the CSS root. */
     private function foundation(string $cssRoot): void {
         mkdir($this->project . '/' . $cssRoot . '/design-system', 0o777, true);
-        file_put_contents($this->project . '/' . $cssRoot . '/design-system/contract.css', ':root {}');
+        file_put_contents($this->project . '/' . $cssRoot . '/design-system/layers.css', ':root {}');
     }
 
     /** @return list<string> */

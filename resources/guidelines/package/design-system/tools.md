@@ -34,7 +34,7 @@ pnpm test:a11y         # Playwright keyboard and axe specs of the widgets (playw
 
 ### Stylelint
 
-- `stylelint.config.mjs` is the project's own file at the root, copied from the template; it extends the preset `lint/stylelint-preset.mjs` of the design-system folder, which uses `stylelint-declaration-strict-value`, and lists the files that declare custom properties in `referenceFiles`: `design-system/contract.css` and the project's `tokens.css`. Without them the rule against unknown custom properties cannot tell a token from a typo.
+- `stylelint.config.mjs` is the project's own file at the root, copied from the template; it extends the preset `lint/stylelint-preset.mjs` of the design-system folder, which uses `stylelint-declaration-strict-value`, and lists the file that declares the custom properties in `referenceFiles`: `tokens.css`. Without it the rule against unknown custom properties cannot tell a token from a typo.
 - It enforces strict values, no hex colours, no `!important`, no ids, no unknown custom properties and a description on every disable. A disable is the exception of [Design-system exceptions](frontend.md#design-system-exceptions); the configuration is not loosened per project.
 - It covers the project's stylesheets, component CSS included.
 
@@ -54,8 +54,8 @@ pnpm test:a11y         # Playwright keyboard and axe specs of the widgets (playw
 | Path | Kind |
 |---|---|
 | `<js-root>/design-system/` (Astro: `src/components/ui/`) | committed: the entry, `polyfills.ts` and one directory per component (component, CSS, story, widget spec); the project edits it |
-| `<css-root>/design-system/` (`layers.css`, `contract.css`) | committed: the foundation, copied from the template |
-| `tokens.css` and the CSS entries (the global one and any section entry) | committed, written by hand from the design ([Design tokens](frontend.md#design-tokens)) |
+| `<css-root>/design-system/` (`layers.css`) | committed: the foundation, copied from the template |
+| `tokens.css` and the CSS entries (the global one and any section entry) | committed; `tokens.css` is copied with neutral values and edited in place to the design ([Design tokens](frontend.md#design-tokens)) |
 | `.storybook/`, `stylelint.config.mjs`, the lint folder of the design system (`lint/`), `playwright.a11y.config.ts` | committed |
 | `docs/design-system/tokens.md`, `docs/design-system/components.md` | committed, updated with every token and component change and every deviation from the template |
 | `.esoul/template.json` | committed, written by `esoul-project-update`; never edited by hand |

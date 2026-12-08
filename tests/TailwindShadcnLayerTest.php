@@ -93,7 +93,7 @@ final class TailwindShadcnLayerTest extends TestCase
 
         foreach ($output as $name => $markdown) {
             self::assertStringNotContainsString('<!-- from: ' . self::DESIGN_SYSTEM . ' -->', $markdown, $name);
-            foreach (['design-system/contract.css', 'tokens.css', 'Storybook', 'stylelint'] as $rule) {
+            foreach (['design-system/layers.css', 'tokens.css', 'Storybook', 'stylelint'] as $rule) {
                 self::assertStringNotContainsString($rule, $markdown, $name . ': ' . $rule);
             }
         }
