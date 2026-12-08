@@ -20,7 +20,7 @@ This file lists the tools the project uses and how to run them.
 | Lint            | ESLint flat config (Astro and TypeScript rules, Vue rules only with Vue islands; `@typescript-eslint/no-explicit-any` on) | `eslint.config.js` |
 | Format          | Prettier with the Astro plugin                                | `prettier.config.mjs`                             |
 | Browser tests   | Playwright                                                    | `playwright.config.ts`, `e2e/`                    |
-| Delivery        | static (`deployStaticSite`) or a `FROM scratch` image via Komodo, Jenkins | [deployment.md](deployment.md#delivery-paths) |
+| Delivery        | static (`deployStaticSite`), or the publisher image of a CMS site via Komodo, Jenkins | [deployment.md](deployment.md#delivery-paths) |
 
 `package.json` and `pnpm-lock.yaml` are authoritative for versions. Use the Astro documentation for the installed major (the Astro Docs MCP when available) and check the installed source before concluding that a feature does not exist. Use the pinned pnpm from `packageManager`; where pnpm reads its settings is in [dependencies.md](dependencies.md#pnpm-repositories).
 
