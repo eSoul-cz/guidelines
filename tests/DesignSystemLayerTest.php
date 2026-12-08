@@ -23,7 +23,7 @@ final class DesignSystemLayerTest extends TestCase
     public function test_the_layer_has_its_three_topics_with_one_section_each(): void {
         $output = $this->render(['framework/laravel', 'package/inertia-vue', 'package/laravel-inertia', 'package/design-system']);
 
-        foreach (['Design system', 'Design tokens', 'CSS architecture', 'Pages from components', 'Browser support', 'Design to component map', 'Design-system exceptions'] as $heading) {
+        foreach (['Design system', 'Design tokens', 'CSS architecture', 'Pages and components', 'Browser support', 'Design to component map', 'Design-system exceptions'] as $heading) {
             self::assertSame(1, substr_count($output['frontend'], "\n## " . $heading . "\n"), $heading);
         }
         self::assertSame(1, substr_count($output['testing'], "\n## Design-system tests\n"));
