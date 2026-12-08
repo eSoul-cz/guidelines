@@ -18,7 +18,7 @@ The project's text is a catalog (`lsr/text-catalog`, `lsr-text-catalog`, `lsr/tr
 - Everything the application shows to a user as interface text is catalog copy and lives in NEON under `resources/text-catalog/`: labels, headings, buttons, empty states, notifications, mail copy, application validation messages and attribute names, and the text of generated documents and exports. NEON is the **only** home of such text; a template, component, controller, notification or enum label MUST NOT hold a literal string for it.
 - Not catalog copy:
   - Content that users or administrators write and edit at runtime stays in the database, in JSON columns keyed by locale ([Persistence](architecture.md#persistence)). It is not copied into NEON or PO files.
-  - The Filament panel's own interface stays on Filament's translation files. Text the project adds inside a panel that visitors or customers also see is catalog copy.
+  - Filament's own interface (its pages, tables, forms, actions and notifications) stays on Filament's translation files. A wording fix of it is an override in `lang/vendor/<namespace>/<locale>/`, never a copy of Filament's strings into the catalog. Text the project adds to a panel (labels, headings, helper texts, notifications, the messages of its own rules) is catalog copy, also when only administrators see it.
   - Identifiers, enum values, route names, log and exception messages that no user reads, and developer-facing configuration errors are not translated.
 - A string that is shown to users in one place and also asserted or logged elsewhere is still one key; code never compares or branches on translated text.
 
@@ -37,6 +37,7 @@ The project's text is a catalog (`lsr/text-catalog`, `lsr-text-catalog`, `lsr/tr
 - The frontend never decides the locale. It follows the `locale` prop the backend shares, and a change of language is a request to the backend that answers with the page in the new locale ([frontend.md](frontend.md#locale-follows-the-backend)).
 - Code that runs outside a request (a queued job, a mail, an export, a console command) takes its locale from the data it works for (the recipient's stored choice, the order's locale) and sets it explicitly for the duration of the work. It never relies on whatever the worker last served.
 - A visitor's choice is stored once (cookie or user profile, as the project decides) and read only by the middleware and the language switch.
+- An admin panel takes its language from the signed-in user (`users.locale`, else `APP_LOCALE`), set by a middleware of the panel (the rule is in `package/filament`, *Admin panels*), not from the URL or the visitor's choice. The panel's language is independent of the content languages the panel edits, and the copy the project adds to the panel follows it.
 
 ### Locale representations
 
