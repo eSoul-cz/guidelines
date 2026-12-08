@@ -26,7 +26,7 @@ title: Frontend
 - A key and its placeholders are typed by the generated catalog, so a typo or a missing placeholder fails the type check. A call is never silenced with a cast to make an unknown key compile.
 - A plural uses `langTextPlural()` with the sibling `one` and `plural` keys and the count as a named placeholder. A sentence is never assembled from several keys or from a translated word and a variable.
 - A shared piece of text (a button label used by several branches) is a key in a shared group ([architecture.md](architecture.md#keys)); a page branch does not import another branch's keys.
-- The design system holds no copy ([Design system](#design-system)): its components take text through props and slots, and the consumer supplies it from the catalog.
+- The design system holds no copy (*Design system* in the guidelines of the frontend package): its components take text through props and slots, and the consumer supplies it from the catalog.
 
 ### Literal keys
 
@@ -42,7 +42,7 @@ const statusLabel = computed(() =>
 );
 ```
 
-- The map is typed by the domain value (`Record<OrderStatus, string>`), so a new value without copy fails the type check ([TypeScript](#typescript)). A helper that receives a key from its caller, re-exports the facade functions or calls them optionally breaks compiled mode; the caller passes the translated string instead.
+- The map is typed by the domain value (`Record<OrderStatus, string>`), so a new value without copy fails the type check (*TypeScript* in the guidelines of the frontend package). A helper that receives a key from its caller, re-exports the facade functions or calls them optionally breaks compiled mode; the caller passes the translated string instead.
 - A build error from the compiled-mode transform is fixed in the code, never by turning compiled mode off.
 
 ### HTML in copy
@@ -56,7 +56,7 @@ const statusLabel = computed(() =>
 - The locale is Laravel's ([architecture.md](architecture.md#one-locale-authority)). The frontend reads the shared `locale` prop and never decides it from `navigator.language`, local storage or a component's state.
 - The Inertia entry awaits the catalog's locale before the first page renders, and awaits it again before it renders a page whose `locale` prop differs from the loaded one. A page never renders with a group of the previous locale.
 - A language switch goes through `useLocale().switchLocale()`, which posts to the backend and follows its redirect, so the URL, the session or cookie, the translated props, `<html lang>` and the catalog change together. Changing the catalog locale in the browser alone is prohibited.
-- One catalog instance exists per Vue app, and per request wherever the application is rendered on a server. A catalog instance is never kept in module state shared between requests ([Composables with module-level state](#composables-with-module-level-state)).
+- One catalog instance exists per Vue app, and per request wherever the application is rendered on a server. A catalog instance is never kept in module state shared between requests (*Composables with module-level state* in the guidelines of the frontend package).
 - Frontend code uses the representation each API needs ([architecture.md](architecture.md#locale-representations)): BCP 47 for `Intl`, the catalog form only for the catalog, the URL segment only for URLs. A link to another locale comes from the backend (the `locale` prop or a generated route function that keeps the locale), not from a URL built in a component.
 
 ### Dates, numbers and money

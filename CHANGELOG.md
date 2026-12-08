@@ -28,6 +28,10 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
   - `package/filament/architecture.md` › Admin panels: the panel's language is the user's choice (`users.locale`), else `APP_LOCALE`, set by a panel middleware and changed from a language item in the user menu.
   - Skills affected: none restates a changed rule.
 
+### Fixed
+
+- `package/i18n/frontend.md`: the references to *Design system*, *TypeScript* and *Composables with module-level state* name the frontend package's guidelines instead of linking to anchors. Those headings exist only where that package is installed; a project with `package/i18n` and no frontend package (laravel-cms) got broken links.
+
 ## [0.9.0] - 2026-12-01
 
 Internationalisation guidelines for the eSoul template addon `i18n` ([ADR-0007](https://github.com/eSoul-cz/esoul-infrastructure/blob/master/docs/adr/0007-i18n-addon.md)): the new layer `package/i18n` holds the rules of the text catalog, and a flag in the Wayfinder CI note is renamed.
