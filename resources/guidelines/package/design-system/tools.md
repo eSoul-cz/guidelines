@@ -15,7 +15,7 @@ The kit is code in the project's repository, copied from the `design-system` tem
 ### Commands
 
 ```bash
-pnpm storybook         # Storybook dev server: the stories of the kit and of the project's own components, with the project's tokens
+pnpm storybook         # Storybook dev server: the stories of the kit and of the project's own components that have them, with the project's tokens
 pnpm storybook:build   # static Storybook build into storybook-static/ (read-only: writes only the ignored output)
 pnpm stylelint         # stylelint with the project's configuration (read-only)
 pnpm test:a11y         # Playwright keyboard and axe specs of the widgets (playwright.a11y.config.ts) against storybook-static; local only
@@ -29,7 +29,7 @@ pnpm test:a11y         # Playwright keyboard and axe specs of the widgets (playw
 ### Storybook
 
 - Configuration is in `.storybook/main.ts` and `.storybook/preview.ts`; `preview.ts` imports the project's global CSS entry ([CSS architecture](frontend.md#css-architecture)), so every story renders with the project's tokens and layers.
-- `main.ts` loads the stories beside every component (`<Name>.vue.stories.ts`, and `<Name>.astro.stories.ts` for an Astro component, which uses `@storybook-astro/framework`; the two forms of a component have distinct titles). Storybook is the catalogue of the project's design system.
+- `main.ts` loads the stories beside every component (`<Name>.vue.stories.ts`, and `<Name>.astro.stories.ts` for an Astro component, which uses `@storybook-astro/framework`; the two forms of a component have distinct titles). Storybook is the catalogue of the project's design system; stories of the project's own components are opt-in ([Design system](frontend.md#design-system)).
 - Storybook is a development tool: a dev dependency, never part of the production build or image, and not published as a site.
 
 ### Stylelint
