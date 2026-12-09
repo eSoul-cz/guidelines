@@ -41,8 +41,8 @@ final class BundledBlocksTest extends TestCase
         ];
         yield 'Astro and the own design system' => [
             ['framework/astro', 'package/design-system'],
-            ['`src/styles/global.css`', '`src/styles/tokens.css`', '`src/components/ui/index.ts`', 'src/components/ui/vue.ts', "scoped styles follow the Scoped styles rules"],
-            ['resources/css/app.css', 'assets/css/app.css', 'assets/css/tokens.css', '@/design-system', './ui/AppDialog/AppDialog.vue'],
+            ['`src/styles/global.css`', '`src/styles/tokens.css`', '`src/components/ui/index.ts`', 'src/components/ui/vue.ts', "Scope by name, not by compiler"],
+            ['resources/css/app.css', 'assets/css/app.css', 'assets/css/tokens.css', '@/design-system', './ui/AppDialog/AppDialog.vue', 'src/components/ui/vue/'],
         ];
         yield 'Laravel, Inertia and Tailwind' => [
             ['framework/laravel', 'package/inertia-vue', 'package/laravel-inertia', 'package/tailwind-shadcn'],
