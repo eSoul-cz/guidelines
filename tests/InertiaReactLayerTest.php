@@ -113,6 +113,6 @@ final class InertiaReactLayerTest extends TestCase
             }
         }
 
-        return array_map(static fn (array $sources): string => new Merger()->merge($sources)->markdown, $byName);
+        return array_map(static fn (array $sources): string => new Merger()->merge($sources, ['general', ...$layers])->markdown, $byName);
     }
 }

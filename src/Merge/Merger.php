@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Esoul\Guidelines\Merge;
 
+use Closure;
 use Esoul\Guidelines\GuidelinesException;
+use Esoul\Guidelines\Layer\LayerRepository;
 use Esoul\Guidelines\Layer\SourceFile;
+use Esoul\Guidelines\Markdown\ConditionalBlocks;
 use Esoul\Guidelines\Markdown\Document;
 
 /**
@@ -17,6 +20,8 @@ use Esoul\Guidelines\Markdown\Document;
  * - Content before the first H2 (intro) is concatenated the same way.
  * - A later-layer section/intro starting with `<!-- replace -->` replaces the earlier content;
  *   `<!-- replace: <layer>[, <layer>...] -->` replaces only the named layers' content, in its place.
+ * - Before any of that, the conditional blocks of every source (`<!-- when: <layer> -->` ... `<!-- /when -->`) are
+ *   resolved for the project's layers, so a block inside a section that a later layer replaces is resolved too.
  */
 final class Merger
 {
@@ -26,14 +31,22 @@ final class Merger
 
     /**
      * @param list<SourceFile> $sources same file name, in layer order (at least one)
+     * @param list<string>|null $selected the layers of the project, which decide the conditional blocks (also the layers
+     *                                    that ship no file of this name); null: the layers of the sources
+     * @param Closure(string): bool|null $isKnown whether a layer a conditional block names exists; null: a bundled layer
      */
-    public function merge(array $sources): MergedGuideline {
+    public function merge(array $sources, ?array $selected = null, ?Closure $isKnown = null): MergedGuideline {
         if ($sources === []) {
             throw new GuidelinesException('Cannot merge an empty list of sources.');
         }
 
         $primary = $sources[0];
-        $docs = array_map(static fn (SourceFile $s): Document => Document::parse($s->body), $sources);
+        $selected ??= array_values(array_unique(array_map(static fn (SourceFile $s): string => $s->layer, $sources)));
+        $isKnown ??= LayerRepository::bundled()->has(...);
+        $docs = array_map(
+            static fn (SourceFile $s): Document => Document::parse(ConditionalBlocks::resolve($s->body, $selected, $isKnown, $s->relativePath, $s->lineOffset)),
+            $sources,
+        );
 
         /** @var list<array{0: string, 1: string}> $introParts */
         $introParts = [];

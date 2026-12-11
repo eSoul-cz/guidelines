@@ -17,6 +17,9 @@ final readonly class ProjectConfig
 {
     public const string FILE = 'esoul-guidelines.json';
 
+    /** The layers that each bring a styling system (the own kit, Tailwind with shadcn-vue, React with shadcn/ui): a project has at most one of them. */
+    private const array STYLING_LAYERS = ['package/design-system', 'package/tailwind-shadcn', 'package/laravel-inertia-react'];
+
     /**
      * @param list<string> $layers `general` first, then the project's layers in config order
      * @param list<string> $exclude output file names without `.md`
@@ -39,6 +42,7 @@ final readonly class ProjectConfig
      */
     public static function create(array $layers, array $exclude = [], array $exceptions = [], array $sources = []): self {
         $layers = array_values(array_unique([LayerRepository::GENERAL, ...$layers]));
+        self::assertOneStylingSystem($layers);
         $exclude = array_values(array_unique(array_map(
             static fn (string $name): string => str_ends_with($name, '.md') ? substr($name, 0, -3) : $name,
             $exclude,
@@ -78,6 +82,16 @@ final readonly class ProjectConfig
         self::assertKnownSources($layers, $exceptions, $sources);
 
         return self::create($layers, $exclude, $exceptions, $sources);
+    }
+
+    /**
+     * @param list<string> $layers
+     */
+    private static function assertOneStylingSystem(array $layers): void {
+        $styling = array_values(array_intersect(self::STYLING_LAYERS, $layers));
+        if (count($styling) > 1) {
+            throw new GuidelinesException(sprintf('"layers" in %s lists %s, which exclude each other: a project has one styling system. Keep one of them.', self::FILE, implode(' and ', array_map(static fn (string $layer): string => '"' . $layer . '"', $styling))));
+        }
     }
 
     /**

@@ -19,11 +19,13 @@ final readonly class SourceFile
         public array $frontmatter,
         public string $body,
         public string $hash,
+        /** Lines of the file before `$body` (the frontmatter), so that a line in the body is a line of the file. */
+        public int $lineOffset = 0,
     ) {
     }
 
     /** The same file with another body; the hash stays the one of the source on disk. */
     public function withBody(string $body): self {
-        return new self($this->layer, $this->name, $this->relativePath, $this->frontmatter, $body, $this->hash);
+        return new self($this->layer, $this->name, $this->relativePath, $this->frontmatter, $body, $this->hash, $this->lineOffset);
     }
 }

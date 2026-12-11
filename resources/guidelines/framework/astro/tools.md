@@ -14,7 +14,6 @@ This file lists the tools the project uses and how to run them.
 | Runtime         | Node.js                                                       | 26 (`engines` in `package.json`, `.nvmrc`)        |
 | Package manager | pnpm                                                          | 12 (latest release, `packageManager`)             |
 | Framework       | Astro                                                         | 7 (`package.json` is authoritative)               |
-| Styling         | Tailwind CSS 4 via `@tailwindcss/vite`                        | [frontend.md](frontend.md)                        |
 | Islands         | Vue (React only by an ADR)                                    | [architecture.md](architecture.md#islands)        |
 | Type checks     | `astro check`; plus `vue-tsc --noEmit` when the site has Vue islands | `tsconfig.json` (and the Vue tsconfig)     |
 | Lint            | ESLint flat config (Astro and TypeScript rules, Vue rules only with Vue islands; `@typescript-eslint/no-explicit-any` on) | `eslint.config.js` |

@@ -1,11 +1,11 @@
 ---
 title: Frontend
 order: 70
-summary: Vue + Inertia rules - project structure and locality, component architecture, TypeScript, Inertia data flow, forms, performance, design system, Tailwind usage, frontend commands and tests.
+summary: Vue + Inertia rules - project structure and locality, component architecture, TypeScript, Inertia data flow, forms, performance, design system, frontend commands and tests.
 ---
 # Project guidelines - Frontend
 
-The frontend is Vue (Composition API, `<script setup lang="ts">`), Inertia, TypeScript, shadcn-vue and Vitest. React is not supported. Domain behaviour, validation and authorization stay on the server; the frontend owns presentation state, interaction state and client-side orchestration only. Code that contradicts these rules is a bug to fix, not a precedent to follow.
+The frontend is Vue (Composition API, `<script setup lang="ts">`), Inertia, TypeScript and Vitest. React is not supported. Domain behaviour, validation and authorization stay on the server; the frontend owns presentation state, interaction state and client-side orchestration only. Code that contradicts these rules is a bug to fix, not a precedent to follow.
 
 Paths under `<js-root>/` are written relative to the JavaScript asset root; any other path is a repository path. The framework's frontend section names `<js-root>`, and the `@` import alias points to it.
 
@@ -15,7 +15,6 @@ Paths under `<js-root>/` are written relative to the JavaScript asset root; any 
 <js-root>/
 ├── pages/            # Inertia page entry points and their branch-local code
 ├── design-system/    # domain-independent public UI (App* components)
-│   ├── ui/           # private shadcn-vue and vendor-like primitives
 │   └── index.ts      # curated public exports
 ├── components/       # components reused by several page branches
 ├── layouts/          # persistent and route-level layouts
@@ -44,7 +43,7 @@ components/ProductSummary                          several branches
 
 ## Component architecture
 
-- Pages compose route-level screens and coordinate Inertia data. Pages and application components compose the project's shared UI components (shadcn-vue based); they do not reimplement generic controls.
+- Pages compose route-level screens and coordinate Inertia data. Pages and application components compose the project's shared UI components; they do not reimplement generic controls.
 - Every component has one clear responsibility. Prefer composition, props, emits and slots over hidden global state or tightly coupled parent access.
 - Centralize route, query, filter, parsing and payload builders within their owning feature. Do not duplicate backend-contract mappings across components.
 - Props and emits MUST be typed. Props MUST NOT be mutated: derive values with `computed` and emit requested changes upward.
@@ -123,10 +122,9 @@ components/ProductSummary                          several branches
 ## Design system
 
 - `<js-root>/design-system` is the domain-independent public UI module. Pages, layouts and application components consume it only through the curated entry point `@/design-system`.
-- **Public design-system components use the `App` prefix** (`AppButton`, `AppTable`). Private primitives in `design-system/ui` are imported only inside the design system, with the `Ui` prefix (`Button as UiButton`). Application code MUST NOT import a `Ui` primitive.
-- An unchanged primitive MAY be exported with an `App` alias (`export { Button as AppButton } from './ui/button'`). A dedicated `App` component is created only when it narrows the API, sets application-wide variants or composes primitives; a component that only forwards everything is not created.
+- **Public design-system components use the `App` prefix** (`AppButton`, `AppTable`).
 - The design system MUST NOT import pages, application components, models, payload contracts, generated route modules or Inertia, and contains no domain names, rules, routes or copy.
-- **shadcn-vue** primitives (built on Reka UI) are added with its CLI into `@/design-system/ui`; `components.json` aliases point there and `cn()` comes from `@/utils/classes`. Private primitives change only for upstream sync, accessibility, security, correctness or a deliberate design-system-wide change.
+- The styling system and the primitives below the design system come from the project's styling layer, `package/design-system` or `package/tailwind-shadcn`.
 - A new visual pattern starts in its page branch and is promoted once its domain-independent contract is clear and real reuse justifies it.
 - Icons come from the project's icon package (`@lucide/vue`); how they are imported is in [Single-file components](#single-file-components).
 
@@ -135,13 +133,6 @@ components/ProductSummary                          several branches
 - The design system owns keyboard interaction, focus management, visible focus, ARIA relations and the disabled, loading, invalid, empty, success and failure states of reusable controls. Application code never rebuilds them.
 - The consuming page provides labels, descriptions, errors, headings and alternative content.
 - Colour is never the only carrier of a state. Buttons are for actions, links for navigation. Decorative icons are hidden from assistive technology; icon-only controls have an accessible name.
-
-### Utility classes and tokens
-
-- A colour that carries domain meaning (a status, a category) is a named semantic token with light and dark values, and one application component owns the mapping from the domain value to it. Pages never apply raw palette classes or borrow an unrelated token.
-- Utility classes live primarily in design-system components. Outside them, utilities are for route-level layout, responsive placement and genuinely local presentation; repeated class groups are a signal of a missing component, variant or token.
-- Consumers never override a design-system component's internals with classes; add a variant, size or slot to the public component, or place it with a surrounding layout element.
-- Use `cn()` from `@/utils/classes` for conditional classes. Prefer `gap` over sibling margins.
 
 ## Frontend commands
 

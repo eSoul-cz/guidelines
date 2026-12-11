@@ -24,6 +24,25 @@ final class InitCommandTest extends TestCase
         self::assertStringContainsString('package/mutation-testing', $tester->getDisplay());
     }
 
+    public function test_no_interaction_writes_a_layer_that_replaces_another_after_it(): void {
+        $this->seedLayers();
+        $this->layer('package/inertia-vue', 'frontend.md', "# Project guidelines - Frontend\n");
+        $this->layer('package/design-system', 'frontend.md', "# Project guidelines - Frontend\n");
+        file_put_contents($this->project . '/composer.json', '{"require":{"laravel/framework":"^13.0"}}');
+        file_put_contents($this->project . '/package.json', '{"dependencies":{"@inertiajs/vue3":"^3.0"}}');
+        mkdir($this->project . '/resources/css/design-system', 0777, true);
+        file_put_contents($this->project . '/resources/css/design-system/layers.css', '');
+
+        $tester = $this->run_('init');
+
+        self::assertSame(0, $tester->getStatusCode(), $tester->getDisplay());
+        self::assertSame(
+            ['layers' => ['general', 'framework/laravel', 'package/inertia-vue', 'package/design-system']],
+            json_decode($this->read('esoul-guidelines.json'), true),
+            'the detector sorts by name, the file keeps the catalog order',
+        );
+    }
+
     public function test_detects_the_laravel_inertia_layer_only_with_both_packages(): void {
         $this->seedLayers();
         $this->layer('package/laravel-inertia', 'frontend.md', "# Project guidelines - Frontend\n");

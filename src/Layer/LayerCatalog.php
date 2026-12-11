@@ -54,6 +54,21 @@ final class LayerCatalog
     }
 
     /**
+     * Whether a conditional block may name the layer. A committed copy holds only the selected layers of its
+     * source, so there a layer of that source the project did not select cannot be told from a missing one: it
+     * counts as known, because `sync` already checked every name against the full checkout. A name of a source with
+     * no copy, and a bundled name, is known only when the layer exists.
+     */
+    public function knows(string $id): bool {
+        if ($this->has($id)) {
+            return true;
+        }
+        $source = LayerId::source($id);
+
+        return $source !== null && ! isset($this->sourceDirs[$source]) && LayerId::isValidSource($source) && $this->hasCopy($source);
+    }
+
+    /**
      * @return list<SourceFile>
      */
     public function files(string $id): array {

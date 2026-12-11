@@ -12,11 +12,13 @@ Paths under `<js-root>/` are written relative to the JavaScript asset root; any 
 ## Stack
 
 <!-- replace: framework/laravel, package/laravel-inertia -->
-Vite builds the frontend assets, styled with Tailwind CSS, on Node with pnpm. `package.json` and its lockfile are authoritative for versions ([tools.md](tools.md#versions)).
+Vite builds the frontend assets on Node with pnpm. `package.json` and its lockfile are authoritative for versions ([tools.md](tools.md#versions)).
 
-A Filament admin panel is a separate user interface: the Inertia and React rules do not apply to it. Only the Vite, Tailwind CSS and command rules of this file hold for its theme.
+A Filament admin panel is a separate user interface: the Inertia and React rules do not apply to it. Only the Vite and command rules of this file hold for its theme; the theme's CSS follows the Filament layer.
 
-The pages are Inertia (`@inertiajs/react`) with React and TypeScript, with Laravel Wayfinder for routes, shadcn/ui for the design system's primitives and Vitest for frontend tests, on top of the Vite and Tailwind CSS setup above. `<js-root>` is `resources/js`. The structure, design system, component, TypeScript, Inertia data flow, forms and frontend test rules are the React sections of this file; this layer adds the Laravel server side, Wayfinder and bundling.
+The pages are Inertia (`@inertiajs/react`) with React and TypeScript, with Laravel Wayfinder for routes and Vitest for frontend tests, on top of the Vite setup above. `<js-root>` is `resources/js`. The structure, design system, component, TypeScript, Inertia data flow, forms and frontend test rules are the React sections of this file; this layer adds the Laravel server side, Wayfinder and bundling.
+
+The user interface is styled with Tailwind CSS ([Tailwind CSS](#tailwind-css)) on shadcn/ui primitives ([Design system](#design-system)). The `design-system` template addon has no React variant, so a React project has neither `package/design-system` nor `package/tailwind-shadcn`.
 
 ## Inertia server side
 
@@ -166,6 +168,13 @@ components/ProductSummary.tsx                          several branches
 - Utility classes live primarily in design-system components. Outside them, utilities are for route-level layout, responsive placement and genuinely local presentation; repeated class groups are a signal of a missing component, variant or token.
 - Consumers never override a design-system component's internals with classes; add a variant, size or slot to the public component, or place it with a surrounding layout element.
 - Use `cn()` from `@/utils/classes` for conditional classes. Prefer `gap` over sibling margins.
+
+## Tailwind CSS
+
+- Tailwind CSS, configured CSS-first in `resources/css/app.css` (the version is in [tools.md](tools.md#versions)); no JavaScript Tailwind configuration and no deprecated utilities of earlier majors.
+- Colours, type, spacing and radii come from the semantic design tokens declared in `app.css` (`@theme`), which mirror the project's design source. Use semantic colours (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`); no hex values and no arbitrary values where a token or a standard utility exists.
+- New UI works at the application's responsive breakpoints and, when the project supports dark mode, in dark mode.
+- Global CSS is limited to tokens, base styles and genuinely global behaviour.
 
 ## Frontend commands
 

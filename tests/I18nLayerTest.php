@@ -57,7 +57,7 @@ final class I18nLayerTest extends TestCase
             }
         }
 
-        return array_map(static fn (array $sources): string => new Merger()->merge($sources)->markdown, $byName);
+        return array_map(static fn (array $sources): string => new Merger()->merge($sources, ['general', ...$layers])->markdown, $byName);
     }
 
     private function section(string $markdown, string $heading): string {
