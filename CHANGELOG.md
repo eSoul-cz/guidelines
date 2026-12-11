@@ -4,6 +4,8 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-11
+
 Guidelines for the eSoul template addons `design-system` and `tailwind-shadcn` ([ADR-0009](https://github.com/eSoul-cz/esoul-infrastructure/blob/master/docs/adr/0009-own-component-library.md), accepted 2026-12-11; [plan](https://github.com/eSoul-cz/esoul-infrastructure/blob/master/docs/plan/design-system.md)): the frontend styling system becomes a choice of two layers on styling-neutral framework and package layers. `package/design-system` holds the rules of the own component library, the default of the templates; the new `package/tailwind-shadcn` holds the Tailwind CSS and shadcn-vue rules that used to be part of `framework/laravel`, `framework/lsr`, `framework/astro`, `package/inertia-vue` and `package/laravel-inertia`, for existing projects and for new ones that still choose them.
 
 **What a project must do.** A project that keeps Tailwind CSS and shadcn-vue adds `"package/tailwind-shadcn"` to `layers` in `esoul-guidelines.json` and runs `esoul-guidelines sync`; the `tailwind-shadcn` template addon does it (the template-update entry that records the addon). Until then the generated guidelines of such a project lack the Tailwind and shadcn-vue rules, and nothing else changes. A project on `package/design-system` changes nothing. A project has one styling layer: a config that lists `package/design-system` with `package/tailwind-shadcn` (or with `package/laravel-inertia-react`) is refused by `sync`, `check` and `init`.
@@ -417,7 +419,8 @@ The V1 review of every guideline layer: new layers and guidelines, tightened and
 
 - First release: the layered guidelines for general, Laravel, LSR and Astro projects with the `esoul-guidelines` installer (`init`, `sync`, `check`) and drift detection.
 
-[Unreleased]: https://github.com/eSoul-cz/guidelines/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/eSoul-cz/guidelines/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/eSoul-cz/guidelines/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/eSoul-cz/guidelines/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/eSoul-cz/guidelines/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/eSoul-cz/guidelines/compare/v0.6.2...v0.7.0
