@@ -56,7 +56,7 @@ final class ConditionalBlocks
 
                 continue;
             }
-            if (preg_match('/^\s{0,3}(`{3,}|~{3,})/', $line, $m) === 1) {
+            if (preg_match('/^\s{0,3}(`{3,}+(?=[^`]*$)|~{3,})/', $line, $m) === 1) {
                 $fence = [$m[1][0], strlen($m[1])];
                 if ($keep) {
                     $out[] = $line;

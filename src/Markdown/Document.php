@@ -39,7 +39,7 @@ final readonly class Document
                 if (preg_match('/^\s{0,3}(' . preg_quote($fence[0], '/') . '{' . $fence[1] . ',})\s*$/', $line) === 1) {
                     $fence = null;
                 }
-            } elseif (preg_match('/^\s{0,3}(`{3,}|~{3,})/', $line, $m) === 1) {
+            } elseif (preg_match('/^\s{0,3}(`{3,}+(?=[^`]*$)|~{3,})/', $line, $m) === 1) {
                 $fence = [$m[1][0], strlen($m[1])];
             } elseif (preg_match('/^## +(.+?)(?: +#+)?\s*$/', $line, $m) === 1) {
                 $headings[] = trim($m[1]);

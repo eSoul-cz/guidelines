@@ -64,6 +64,16 @@ final class ConditionalBlocksTest extends TestCase
         self::assertStringContainsString('Intro for x.', $this->merge($body, ['general', 'package/x']));
     }
 
+    public function test_a_line_of_inline_code_in_triple_backticks_opens_no_fence(): void {
+        $body = "# T\n\n## Rules\n\n```example```\n\n<!-- when: package/x -->\nOnly for x.\n<!-- /when -->\n";
+
+        $without = $this->merge($body, ['general']);
+        self::assertStringNotContainsString('Only for x.', $without, 'the block after inline code is still resolved');
+        self::assertStringNotContainsString('when:', $without);
+        self::assertStringContainsString('```example```', $without);
+        self::assertStringContainsString('Only for x.', $this->merge($body, ['general', 'package/x']));
+    }
+
     public function test_blocks_inside_a_section_that_a_later_layer_replaces_are_resolved_and_validated_first(): void {
         $base = new SourceFile('general', 'testing', 'general/testing.md', [], "# T\n\n## Rules\n\n<!-- when: package/x -->\nBase x.\n<!-- /when -->\nBase.\n", 'h');
         $later = new SourceFile('framework/laravel', 'testing', 'framework/laravel/testing.md', [], "# T\n\n## Rules\n\n<!-- replace: general -->\n<!-- when: framework/laravel -->\nLaravel replacement.\n<!-- /when -->\n<!-- when: package/x -->\nNo x here.\n<!-- /when -->\n", 'h');
