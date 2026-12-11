@@ -125,6 +125,12 @@ final class TailwindShadcnLayerTest extends TestCase
         self::assertStringContainsString('**No arbitrary values**', $astroTailwind);
         self::assertStringContainsString('component classes in `@layer components`', $astroTailwind);
         self::assertStringContainsString('Tailwind CSS 4', $astro['tools']);
+        $astroDesign = $this->section($astro['frontend'], 'Design system');
+        foreach (['shadcn-vue', 'with the `Ui` prefix', '`cn()`', '@/utils/classes'] as $vueRule) {
+            self::assertStringNotContainsString($vueRule, $astroDesign, 'an Astro project has no shadcn-vue: ' . $vueRule);
+        }
+        self::assertStringContainsString("\n### Utility classes and tokens\n", $astroDesign, 'the general Tailwind rules stay for Astro');
+        self::assertStringContainsString('Prefer `gap` over sibling margins.', $astroDesign);
     }
 
     public function test_the_design_system_layer_replaces_only_what_still_exists_in_the_layers_it_names(): void {
