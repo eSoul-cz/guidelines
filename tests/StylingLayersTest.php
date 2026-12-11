@@ -25,7 +25,7 @@ final class StylingLayersTest extends TestCase
 
         $this->run_('init');
 
-        self::assertSame(['general', 'framework/laravel', 'package/design-system', 'package/inertia-vue'], $this->layersOfConfig());
+        self::assertSame(['general', 'framework/laravel', 'package/inertia-vue', 'package/design-system'], $this->layersOfConfig());
     }
 
     public function test_the_shadcn_configuration_file_selects_the_tailwind_layer(): void {
@@ -44,7 +44,7 @@ final class StylingLayersTest extends TestCase
 
         $this->run_('init');
 
-        self::assertSame(['general', 'framework/laravel', 'package/design-system', 'package/inertia-vue'], $this->layersOfConfig());
+        self::assertSame(['general', 'framework/laravel', 'package/inertia-vue', 'package/design-system'], $this->layersOfConfig());
     }
 
     #[DataProvider('cssRoots')]

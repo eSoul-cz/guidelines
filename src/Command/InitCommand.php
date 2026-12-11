@@ -24,7 +24,8 @@ final class InitCommand extends ProjectCommand
         $detected = new StackDetector()->detect($root);
 
         $unavailable = array_values(array_filter($detected, fn (string $l): bool => ! $this->layers->has($l)));
-        $detected = array_values(array_filter($detected, fn (string $l): bool => $this->layers->has($l)));
+        // In the catalog's order, which the merge follows: a layer that replaces a section of another comes after it.
+        $detected = array_values(array_intersect($this->layers->layers(), $detected));
         if ($unavailable !== []) {
             $io->note('Detected, but no guideline layer exists yet: ' . implode(', ', $unavailable));
         }
