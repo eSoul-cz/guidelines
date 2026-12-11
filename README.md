@@ -182,7 +182,7 @@ A rule that holds for one framework or package only is written in a block inside
 
 - `<!-- when: <layer> -->` keeps the block when the project's `layers` in `esoul-guidelines.json` contain the layer. `<!-- when: any: <layer>, <layer> -->` keeps it when the project has at least one of them. Otherwise the block is removed. The markers themselves are never rendered, and a kept block joins the text around it (the bullets above stay one list).
 - A marker is the whole line. A marker inside a fenced code block is text, so a guideline can show the syntax.
-- A layer name is an id of the catalog, prefixed for a source (`acme:package/sso`). **An unknown name fails `sync`, `check` and the tests of this repository**, with the file and the line: a typo never drops a rule silently.
+- A layer name is an id of the catalog, prefixed for a source (`acme:package/sso`). **An unknown name fails `sync`, `check` and the tests of this repository**, with the file and the line: a typo never drops a rule silently. A layer of a source can be named in any file of that source: `check` works from the committed copy, which holds only the selected layers, so it accepts a name of a source that has a copy, and `sync` (which reads the full checkout) has already refused a name the source lacks.
 - Blocks do not nest, and a block lies inside one section: it holds no H1 or H2 heading. An unclosed block, a stray `<!-- /when -->` and a marker that is not valid fail the same way.
 - Blocks are resolved in every source file before the layers merge, so a block inside a section that a later layer replaces is checked too, and the layers that ship no file of the name still count as selected.
 

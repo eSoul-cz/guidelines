@@ -70,6 +70,32 @@ final class SourcesTest extends SourceTestCase
         self::assertSame(['general/testing.md', 'framework/laravel/testing.md', 'acme:package/sso/testing.md'], array_keys($this->lock()->files['docs/project_guidelines/testing.md']->sources));
     }
 
+    public function test_a_block_may_name_an_unselected_layer_of_the_same_source_and_check_still_passes(): void {
+        $files = $this->defaultSourceFiles();
+        $files['guidelines/package/sso/auth.md'] .= "\n<!-- when: acme:package/billing -->\nBilling tokens.\n<!-- /when -->\n";
+        $this->commitSource($this->repo, $files, 'Name the billing layer');
+
+        $sync = $this->run_('sync');
+        $check = $this->run_('check');
+
+        self::assertSame(0, $sync->getStatusCode(), $sync->getDisplay());
+        self::assertSame(0, $check->getStatusCode(), $check->getDisplay());
+        self::assertStringNotContainsString('Billing tokens.', $this->read('docs/project_guidelines/auth.md'));
+    }
+
+    public function test_sync_fails_on_a_block_naming_a_layer_that_the_source_or_no_source_has_not(): void {
+        foreach (['acme:package/nope', 'other:package/x'] as $layer) {
+            $files = $this->defaultSourceFiles();
+            $files['guidelines/package/sso/auth.md'] .= "\n<!-- when: {$layer} -->\nX.\n<!-- /when -->\n";
+            $this->commitSource($this->repo, $files, 'Name ' . $layer);
+
+            $sync = $this->run_('sync');
+
+            self::assertNotSame(0, $sync->getStatusCode(), $layer);
+            self::assertStringContainsString('unknown layer "' . $layer . '"', $this->flat($sync->getDisplay()));
+        }
+    }
+
     public function test_check_is_offline_and_needs_no_git_and_no_source_repository(): void {
         $this->run_('sync');
         new Filesystem()->remove($this->repo);

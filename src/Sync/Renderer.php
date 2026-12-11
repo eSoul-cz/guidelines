@@ -39,7 +39,7 @@ final class Renderer
             foreach ($this->layers->files($layer) as $file) {
                 if ( ! in_array($file->name, $config->exclude, true)) {
                     // Validates the blocks against the file as written: the exception markers added below shift its lines.
-                    ConditionalBlocks::resolve($file->body, $config->layers, $this->layers->has(...), $file->relativePath, $file->lineOffset);
+                    ConditionalBlocks::resolve($file->body, $config->layers, $this->layers->knows(...), $file->relativePath, $file->lineOffset);
                     $byName[$file->name][] = $this->withExceptionMarkers($file, $config);
                 }
             }
@@ -48,7 +48,7 @@ final class Renderer
         $guidelines = [];
         foreach ($byName as $sources) {
             /** @var list<SourceFile> $sources */
-            $guidelines[] = $this->merger->merge($sources, $config->layers, $this->layers->has(...));
+            $guidelines[] = $this->merger->merge($sources, $config->layers, $this->layers->knows(...));
         }
         usort($guidelines, static fn (MergedGuideline $a, MergedGuideline $b): int => [$a->order, $a->name] <=> [$b->order, $b->name]);
 
