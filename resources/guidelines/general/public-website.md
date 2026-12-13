@@ -45,7 +45,7 @@ Until launch, and on every environment that is reachable from the internet but i
 - **every page is `noindex,nofollow`**, `robots.txt` disallows everything and no sitemap is published;
 - one switch in the build or the configuration turns the three together, so they cannot disagree, and a check fails when they do.
 
-Switching the gate off is a launch step in the launch checklist: remove basic auth, turn the switch off, deploy, then verify the response headers, `robots.txt`, the sitemap and indexability. Nothing else changes in the same deploy.
+Switching the gate off on the production deployment is a launch step in the launch checklist: remove basic auth, turn the switch off, deploy, then verify the response headers, `robots.txt`, the sitemap and indexability. Nothing else changes in the same deploy. Production is a deployment of its own ([deployment.md](deployment.md#environments-and-releases)); staging keeps its gate.
 
 ## Redirects from an old site
 

@@ -4,6 +4,12 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
 
 ## [Unreleased]
 
+### Changed
+
+- `general/deployment.md` › Environments and releases (owner's decision, 2026-12-13): production is always a new deployment, with its own manifest (`<name>-production`), its own stack on the production server and its own secrets with fresh values. A staging stack MUST NOT become production, neither by a change of its manifest nor as a copy; it keeps running as staging. The data production starts with comes from a deliberate import or migration step, never from the staging deployment. Staging and production are the two release environments; dev means local development.
+- `general/workflow.md`, `profile/internal/workflow.md` › Branches: the branch lifecycle says the same: for the release `main` deploys a new production deployment, and the staging stack is never turned into production.
+- `general/public-website.md` › Preview gate, `framework/astro/deployment.md` › Preview protection: the gate is switched off on the production deployment at launch; the staging stack keeps it.
+
 ## [0.10.0] - 2026-12-11
 
 Guidelines for the eSoul template addons `design-system` and `tailwind-shadcn` ([ADR-0009](https://github.com/eSoul-cz/esoul-infrastructure/blob/master/docs/adr/0009-own-component-library.md), accepted 2026-12-11; [plan](https://github.com/eSoul-cz/esoul-infrastructure/blob/master/docs/plan/design-system.md)): the frontend styling system becomes a choice of two layers on styling-neutral framework and package layers. `package/design-system` holds the rules of the own component library, the default of the templates; the new `package/tailwind-shadcn` holds the Tailwind CSS and shadcn-vue rules that used to be part of `framework/laravel`, `framework/lsr`, `framework/astro`, `package/inertia-vue` and `package/laravel-inertia`, for existing projects and for new ones that still choose them.

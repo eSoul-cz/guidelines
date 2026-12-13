@@ -24,7 +24,7 @@ How a change travels from a prepared issue to a merged pull request. The tasking
 - Name a branch `<prefix>/<issue-number>-<english-kebab-case>` without diacritics, derived from the title, for example `feature/142-cart-shipping-recalculation`. When no issue exists, name it `<prefix>/<english-kebab-case>`.
 - Prefix by work type: `feature/`, `fix/`, `chore/`, `data/`, `docs/`, `design/`, `ci/`, `release/`, `refactor/` or `test/`.
 - One branch equals one issue.
-- **Branch lifecycle.** A project starts with only `main`, which is deployed to staging during development. After the release `main` is production, and a `staging` branch (deployed to the staging stack) MAY be added afterwards; it depends on the client's requirements. Which branch deploys where is the pipeline's deploy rule ([deployment.md](deployment.md#environments-and-releases)).
+- **Branch lifecycle.** A project starts with only `main`, which is deployed to staging during development. For the release, production is a new deployment that `main` deploys from then on; the staging stack is never turned into production. A `staging` branch (deployed to the staging stack) MAY be added afterwards; it depends on the client's requirements. Which branch deploys where is the pipeline's deploy rule ([deployment.md](deployment.md#environments-and-releases)).
 
 ## Commits
 

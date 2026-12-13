@@ -149,7 +149,7 @@ Until launch, the deployed site is a protected preview, as [public-website.md](p
 - **`PUBLIC_NOINDEX=true`** is the one switch: it puts `noindex` on every page, makes `robots.txt` disallow everything and builds no sitemap.
 - The preview URL is recorded in `README.md`.
 
-Switching protection off is the launch step in the project's launch checklist: remove basic auth, set `PUBLIC_NOINDEX=false`, deploy, then verify headers, sitemap and indexability. Nothing else changes in the same deploy.
+Switching protection off on the production stack is the launch step in the project's launch checklist: remove basic auth, set `PUBLIC_NOINDEX=false`, deploy, then verify headers, sitemap and indexability. Nothing else changes in the same deploy. The staging stack stays protected.
 
 ## Reverse proxy and TLS
 
