@@ -50,7 +50,7 @@ Every eSoul project handles somebody else's data. This file states the rules tha
 
 This is software that runs at a customer's site where we have no operator and nobody there can run commands. An application on a server of ours is not such software, whoever uses it, and nothing here applies to it. For installed software the points below apply where they differ from the rules above and from [the production start entrypoint](deployment.md#the-production-start-entrypoint).
 
-- **At start** it MAY run its migrations and add **basic data** that the application itself owns (the reference rows it cannot work without). Adding basic data MUST be idempotent: it only adds missing rows and never overwrites or deletes what the customer has set. It ships as part of a release and is tested on a copy of a real installation before that release.
+- **At start** it MAY run its migrations and add **basic data** that the application itself owns (the reference rows it cannot work without). Adding basic data MUST be idempotent: it only adds missing rows and never overwrites or deletes what the customer has set. Both ship as part of a release, and that release's migrations and basic data MUST be tested on a copy of a real installation before it.
 - **Changes of the customer's existing data** that are not part of a schema change are made only by a prepared and tested command, after a backup that has been verified, and are started by a person: one of us or the owner of the installation. The application's start never makes them.
 
 ## Authorization

@@ -6,7 +6,7 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
 
 ### Added
 
-- `general/security-and-data.md` › Production access › Software installed at the customer's site: rules for software that runs where we have no operator and nobody can run commands. Its start MAY run migrations and add the application's own basic data, only as missing rows; changes of the customer's existing data take a prepared command after a verified backup, started by a person. An agent still never writes to production. `general/deployment.md` › The production start entrypoint and `framework/lsr/deployment.md` › Stack runtime point to it. Applications on our servers are unchanged. Skills affected: none.
+- `general/security-and-data.md` › Production access › Software installed at the customer's site: rules for software that runs where we have no operator and nobody can run commands. Its start MAY run migrations and add the application's own basic data, only as missing rows, both tested on a copy of a real installation before the release; changes of the customer's existing data take a prepared command after a verified backup, started by a person. An agent still never writes to production. `general/deployment.md` › The production start entrypoint and `framework/lsr/deployment.md` › Stack runtime point to it. Applications on our servers are unchanged. Skills affected: none.
 
 ### Changed
 
