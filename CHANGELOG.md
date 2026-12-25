@@ -4,6 +4,10 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
 
 ## [Unreleased]
 
+### Added
+
+- `general/security-and-data.md` › Production access › Software installed at the customer's site: rules for software that runs where we have no operator and nobody can run commands. Its start MAY run migrations and add the application's own basic data, only as missing rows; changes of the customer's existing data take a prepared command after a verified backup, started by a person. An agent still never writes to production. `general/deployment.md` › The production start entrypoint and `framework/lsr/deployment.md` › Stack runtime point to it. Applications on our servers are unchanged. Skills affected: none.
+
 ### Changed
 
 - `general/deployment.md` › Environments and releases (owner's decision, 2026-12-13): production is always a new deployment, with its own manifest (`<name>-production`), its own stack on the production server and its own secrets with fresh values. A staging stack MUST NOT become production, neither by a change of its manifest nor as a copy; it keeps running as staging. The data production starts with comes from a deliberate import or migration step, never from the staging deployment. Staging and production are the two release environments; dev means local development.
