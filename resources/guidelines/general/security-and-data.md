@@ -40,11 +40,18 @@ Every eSoul project handles somebody else's data. This file states the rules tha
 
 ## Production access
 
-- Production systems are **read-only by default**. No manual or unapproved command, script, test or seed writes to a production database or to an external system's production environment (payments, banks, accounting, shipping, ERP, e-mail providers), and an agent never does. The approved writes are the reviewed migrations, deliberate seeders and data commands below: their code reaches production through the Jenkins deployment, and a person runs a seeder or a data command by hand. Use test-mode keys, or no key at all so the integration stays switched off.
+- Production systems are **read-only by default**. No manual or unapproved command, script, test or seed writes to a production database or to an external system's production environment (payments, banks, accounting, shipping, ERP, e-mail providers), and an agent never does. The approved writes are the reviewed migrations, deliberate seeders and data commands below: their code reaches production through the Jenkins deployment, and a person runs a seeder or a data command by hand. Use test-mode keys, or no key at all so the integration stays switched off. [Software installed at the customer's site](#software-installed-at-the-customers-site) has rules of its own for its database.
 - Tests never reach a real external system and hold no production keys; the guards are in [testing.md](testing.md#test-doubles).
 - Agents MAY trigger Jenkins jobs (builds, image builds, Satis rebuilds) when the owner asks. Agents never deploy outside Jenkins, never push images or artifacts themselves and never change CI credentials. Production deployments run only from Jenkins after a merged pull request.
 - A change of existing data in a real environment that is not part of a schema change ships as a reviewed **data command**: a specific CLI command that goes through the application's normal write path, run by hand; never a migration, a seeder or manual SQL. It MUST be deterministic and safe to run again, and it logs what it changes (before and after, or counts). For critical data it has a built-in backup and restore: it snapshots the affected rows or tables before it writes and offers a restore. A migration transforms existing data only as part of a schema change and never seeds data, and a seeder only adds what is missing ([deployment.md](deployment.md#the-production-start-entrypoint)). Only what goes through the write path reaches the change history.
 - In an issue labelled `data-migration`, code or data-model changes are proposed as a separate issue; the data task does not change application code or the data model directly.
+
+### Software installed at the customer's site
+
+This is software that runs at a customer's site where we have no operator and nobody there can run commands. An application on a server of ours is not such software, whoever uses it, and nothing here applies to it. For installed software the points below apply where they differ from the rules above and from [the production start entrypoint](deployment.md#the-production-start-entrypoint).
+
+- **At start** it MAY run its migrations and add **basic data** that the application itself owns (the reference rows it cannot work without). Adding basic data MUST be idempotent: it only adds missing rows and never overwrites or deletes what the customer has set. Both ship as part of a release, and that release's migrations and basic data MUST be tested on a copy of a real installation before it.
+- **Changes of the customer's existing data** that are not part of a schema change are made only by a prepared and tested command, after a backup that has been verified, and are started by a person: one of us or the owner of the installation. The application's start never makes them.
 
 ## Authorization
 
