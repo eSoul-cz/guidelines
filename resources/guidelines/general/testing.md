@@ -168,6 +168,7 @@ A test that fails and passes on the same code is a defect. Do not rerun the buil
 ## Running tests
 
 - The whole suite runs with the stack's one command (named in the stack's tools guideline, `tools.md`), once, on the code that will be pushed. While editing, run narrowly: one file or one filter, then the test directories of the touched area.
+- Browser tests (Playwright) run on the developer's machine, before the review, and never in Jenkins or another CI. The stack's tools guideline (`tools.md`) names the command.
 - Run tests with the debugger and coverage driver off unless you need them; they slow a run down several times.
 - Coverage shows which lines the tests execute, not whether they check anything.
 
