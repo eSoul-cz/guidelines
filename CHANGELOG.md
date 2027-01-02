@@ -10,6 +10,7 @@ All notable changes to `esoul-cz/guidelines` are recorded here. The format follo
 
 ### Changed
 
+- `framework/laravel/deployment.md` › the variables of a deployed stack: a variable left out of the stack falls back to the local default of `.env.example` unless the image sets it itself with `ENV`. Skills affected: none.
 - `general/deployment.md` › Environments and releases (owner's decision, 2026-12-13): production is always a new deployment, with its own manifest (`<name>-production`), its own stack on the production server and its own secrets with fresh values. A staging stack MUST NOT become production, neither by a change of its manifest nor as a copy; it keeps running as staging. The data production starts with comes from a deliberate import or migration step, never from the staging deployment. Staging and production are the two release environments; dev means local development.
 - `general/workflow.md`, `profile/internal/workflow.md` › Branches: the branch lifecycle says the same: for the release `main` deploys a new production deployment, and the staging stack is never turned into production.
 - `general/public-website.md` › Preview gate, `framework/astro/deployment.md` › Preview protection: the gate is switched off on the production deployment at launch; the staging stack keeps it.
